@@ -54,7 +54,11 @@ Explain issues before suggesting corrections.
 
 ## Documentation
 
-Encourage the developer to document discoveries, mistakes, debugging experiences and technical decisions in a learning journal.
+- Use `LEARNING_LOG.md` as the source for a portfolio case study showing how the developer learned Python while building a useful UX and accessibility auditing tool.
+- At the end of each learning milestone, add an entry with the exercise number or milestone name, the goal, what the developer tried, and how they verified the result. Capture discoveries, mistakes, debugging steps, and the reasons behind decisions when they shaped the outcome.
+- Capture important evidence when it happens, especially when an error, design decision, or early result may be hard to reproduce later. At the end of a milestone, connect the learning to the product problem or user need it helps address where that connection exists.
+- When a screenshot or artefact would help tell the story, suggest exactly what to capture and what it would demonstrate. Examples include a traceback and the successful rerun, a short before-and-after code snippet, a design sketch that explains a workflow decision, or an audit output that shows a finding someone could act on.
+- Link to evidence the developer has captured. Mark suggested captures as pending and distinguish observed results from planned capabilities. Invite the developer to add their own reflection on what surprised them or what they can now explain, debug, or do independently.
 
 ## Definition of success
 
