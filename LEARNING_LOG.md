@@ -27,3 +27,23 @@ Python reads the saved file on disk, so remember to save your file before re-run
 
 - `audit_checks[3]` raised `IndexError: list index out of range` because the three-item list has indexes `0`, `1`, and `2`.
 - The traceback pointed to `main.py`, line 20. Changing the index to `2` and rerunning the script displayed `Heading order`.
+
+## Exercise 001.9 · Draft an audit summary
+
+- Goal — Show a reviewer which page to review and what to check in one line.
+- Approach — Store the page name in `current_page` and use an f-string to combine it with `audit_checks[1]`, the second check in the list.
+- Verified output — `Review Home page - check Image alt text`.
+- Case-study artefact (pending) — Capture the two lines of Python alongside the final terminal line to show how a page name and a checklist item become a readable review instruction.
+
+## Exercise 001.10 · Turn text into a checklist
+
+- Goal — Turn a single line of comma-separated text into a list of audit checks.
+- Debugging — The text used commas without spaces. `.split(', ')` found no matching separator and returned a list with one string. `.split(',')` matched both commas and returned three strings, preserving the spaces within each check name.
+- Verified output — The list displayed `['Page title', 'Image alt text', 'Heading order']`. The summary still displayed `Review Home page - check Image alt text`.
+- Case-study artefact (pending) — Capture the two separators alongside their terminal outputs to show how checking the exact characters explained the difference.
+
+## Exercise 001.11 · Count the audit checks
+
+- Goal — Give reviewers a quick count of the checks on their list.
+- Approach — Use `len(audit_checks)` to count list items, store the integer in `check_count`, and insert it into the summary with an f-string. `Image alt text` counts as one item because it is one string in the list.
+- Verified output — `Checks to review: 3`.
