@@ -47,3 +47,23 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Give reviewers a quick count of the checks on their list.
 - Approach — Use `len(audit_checks)` to count list items, store the integer in `check_count`, and insert it into the summary with an f-string. `Image alt text` counts as one item because it is one string in the list.
 - Verified output — `Checks to review: 3`.
+
+## Exercise 001.12 · Remove a completed check
+
+- Goal — Show which check was completed and how many remain.
+- Approach — `audit_checks.pop()` removes the last item and returns its name. The script stores that name in `finished_check` and uses `len(audit_checks)` to count the remaining items.
+- Predicted output — `Heading order has been completed. 2 audit checks remain.`
+- Case-study artefact (pending) — Capture the initial count and the completion message in the same terminal view to show how the checklist responds when a check is completed.
+
+## Exercise 001.13 · Complete a specific check
+
+- Goal — Let a reviewer complete a check out of order while keeping the other checks in their original order.
+- Approach — Use `audit_checks.pop(1)` to remove the second item. The method returns the removed string, which goes into `finished_check`. The remaining items stay in `audit_checks`.
+- Verified output — `Image alt text has been completed. 2 audit checks remain.` The remaining list was `['Page title', 'Heading order']`.
+- Case-study artefact (pending) — Capture the original checklist and both final terminal lines in one view to show how completing the middle item updates the checklist.
+
+## Exercise 001.14 · Sort the remaining checks
+
+- Goal — Present the remaining checks in alphabetical order.
+- Approach — Call `audit_checks.sort()` before printing. The method rearranges the items in the existing list.
+- Verified output — The list changed from `['Page title', 'Heading order']` to `['Heading order', 'Page title']`, matching the prediction.
