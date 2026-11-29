@@ -12,25 +12,46 @@ print(f'Hello, {project_name}!')
 # Display the greeting using the format method
 print('Hello, {}!'.format(project_name))
 
-audit_checks = ['Page title', 'Image alt text', 'Heading order']
+with open('audit_checks.txt', mode='r') as checklist_file:
+    check_text = checklist_file.read()
 
-next_check = audit_checks[1]
-print(f'Next check: {next_check}')
-
-print(audit_checks[2])
-
-current_page = 'Home page'
-print(f'Review {current_page} - check {next_check}')
-
-check_text = "Page title,Image alt text,Heading order"
 audit_checks = check_text.split(',')
 print(audit_checks)
 
 check_count = len(audit_checks)
-print(f'Checks to review: {check_count}')
+
+completed_checks = []
 
 finished_check = audit_checks.pop(1)
 len(audit_checks)
 print(f'{finished_check} has been completed. {len(audit_checks)} audit checks remain.')
-audit_checks.sort()
+
+completed_checks.append(finished_check)
+print(completed_checks)
 print(audit_checks)
+
+alphabetical_checks = audit_checks[:]
+alphabetical_checks.sort()
+print(audit_checks)
+print(alphabetical_checks)
+
+finished_check_3 = audit_checks.pop()
+completed_checks.append(finished_check_3)
+
+completed_text = ', '.join(completed_checks)
+print(f'Completed checks: {completed_text}')
+
+remaining_text = ', '.join(audit_checks)
+print(f'Remaining checks: {remaining_text}')
+
+completed_count = check_count - len(audit_checks)
+completion_percentage = completed_count / check_count * 100
+
+print('Audit progress: {:1.1f}%\nChecks remaining: {}'.format(completion_percentage, len(audit_checks)))
+
+if len(audit_checks) == 0:
+    print('All audit checks are complete')
+else:
+    print(f'Remaining checks: {remaining_text}')
+
+
