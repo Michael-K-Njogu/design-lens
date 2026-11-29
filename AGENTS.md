@@ -37,6 +37,7 @@ Review the latest available learning notes before introducing new concepts. If t
 - Do not prematurely optimise or refactor working code.
 - Ask questions to verify understanding.
 - Do not proceed to the next exercise without the developer's confirmation.
+- Randomly conduct pop quizzes to test the learner's knowledge
 
 ## Concept classification
 
