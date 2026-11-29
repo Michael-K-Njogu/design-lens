@@ -67,3 +67,95 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Present the remaining checks in alphabetical order.
 - Approach — Call `audit_checks.sort()` before printing. The method rearranges the items in the existing list.
 - Verified output — The list changed from `['Page title', 'Heading order']` to `['Heading order', 'Page title']`, matching the prediction.
+
+## Exercise 001.15 · Inspect the return value of `.sort()`
+
+- Goal — Explain where the sorted checklist is stored after calling `.sort()`.
+- Approach — Assign the return value of `audit_checks.sort()` to `sorted_checks` and print both variables to inspect them.
+- Verified output — `print(sorted_checks)` displayed `None`. `print(audit_checks)` displayed `['Heading order', 'Page title']`. The method rearranges the existing list and returns `None`.
+- Case-study artefact (pending) — Capture both print statements and their outputs to show how inspecting each value distinguishes a method's return value from its effect on the checklist.
+
+## Exercise 001.16 · Sort a copy of the checklist
+
+- Goal — Show an alphabetical view of the remaining checks while preserving the original review order.
+- Approach — Copy the whole list with `audit_checks[:]`, store it in `alphabetical_checks`, and call `.sort()` on the copy.
+- Verified output — The original displayed `['Page title', 'Heading order']`, and the copy displayed `['Heading order', 'Page title']`.
+- Case-study artefact (pending) — Capture the slice and sort lines alongside both terminal outputs to show how one checklist can support two views.
+
+## Exercise 001.17 · Calculate audit progress
+
+- Goal — Show reviewers what percentage of the checklist they have completed.
+- Approach — Subtract the remaining count, `len(audit_checks)`, from the starting count, `check_count`. Compute `completed_count / check_count * 100`.
+- Debugging — `len(finished_check)` counts characters in the check name. Using the remaining count as the numerator gives the percentage remaining. Writing down the counts first clarified which value belongs in the formula.
+- Verified output — With one of three checks complete, the terminal displayed `33.33333333333333`.
+
+## Exercise 001.18 · Format the audit percentage
+
+- Goal — Make the audit progress message easier for a reviewer to scan.
+- Approach — Use `'Audit progress: {:1.1f}%'.format(completion_percentage)`. The `.1f` displays the number rounded to one decimal place, and the `%` adds the percent sign to the message.
+- Verified output — `Audit progress: 33.3%`.
+- Case-study artefact (pending) — Pair the original terminal output, `33.33333333333333`, with the formatted message to show how a small presentation decision made the calculated result easier to read.
+
+## Exercise 001.19 · Build a two-line progress summary
+
+- Goal — Let a reviewer see the completion percentage and the number of remaining checks together.
+- Approach — Use `\n` to start a new line in the message. Pass `completion_percentage` and `len(audit_checks)` to `.format()` in the order of their placeholders.
+- Verified output — The first line displayed `Audit progress: 33.3%`. The second displayed `Checks remaining: 2`.
+
+## Exercise 001.20 · Test the summary after a second completion
+
+- Goal — Verify that the progress summary updates when another check is completed.
+- Approach — Add `audit_checks.pop()` before calculating `completed_count`. The method removes `Heading order`, the last remaining check in the list at that point. The original starting count stays at three.
+- Verified output — `Audit progress: 66.7%` and `Checks remaining: 1`.
+- Case-study artefact (pending) — Pair the output from one completion with the output from two completions to show the summary updating as a reviewer works through the checklist.
+
+## Exercise 001.21 · Keep a record of completed checks
+
+- Goal — Show reviewers which checks they completed, in completion order, and which checks remain.
+- Approach — Create an empty `completed_checks` list. After each `.pop()` removes a check from `audit_checks`, save the returned name and append it to `completed_checks`.
+- Verified after the first move — `completed_checks` contained `['Image alt text']`, and `audit_checks` contained `['Page title', 'Heading order']`.
+- Verified after the second move — `completed_checks` contained `['Image alt text', 'Heading order']`, and `audit_checks` contained `['Page title']`.
+- Case-study artefact (pending) — Capture both sets of printed lists to show how each completed check moves from the remaining list to the completion record.
+
+## Exercise 001.22 · Display completed checks as readable text
+
+- Goal — Show the names of completed checks in one line a reviewer can scan.
+- Approach — Use `', '.join(completed_checks)` to turn the list of names into one string in completion order, then add a label with an f-string.
+- Verified output — `Completed checks: Image alt text, Heading order`.
+- Case-study artefact (pending) — Pair the Python list output with the labelled summary to show how the same data becomes easier to read.
+
+## Exercise 001.23 · Show which checks remain
+
+- Goal — Show reviewers which check to review next alongside the remaining count.
+- Approach — Use `', '.join(audit_checks)` to build `remaining_text`, then display it with a label in an f-string. The separator appears only between items, so a single item displays by itself.
+- Verified output — `Remaining checks: Page title`.
+
+## Exercise 001.24 · Verify the summary when all checks are complete
+
+- Goal — Check what a reviewer sees after completing the last audit check.
+- Approach — Move `Page title` from `audit_checks` to `completed_checks` before building the summary.
+- Verified output — `Completed checks: Image alt text, Heading order, Page title`, `Audit progress: 100.0%`, and `Checks remaining: 0`. The `Remaining checks:` label had no text after it because joining an empty list returns an empty string.
+- Case-study artefact (pending) — Capture the full terminal summary to show how testing the final completion revealed a place for a clearer message.
+
+## Exercise 001.25 · Show a clear completion message
+
+- Goal — Tell reviewers when all audit checks are complete and show the remaining names while work is still in progress.
+- Approach — Use `if len(audit_checks) == 0:` to choose the completion message and `else` to display the remaining names. Keep the progress percentage and count outside the conditional so both are always displayed.
+- Verified with zero checks remaining — `Audit progress: 100.0%`, `Checks remaining: 0`, and `All audit checks are complete`.
+- Verified with one check remaining — Temporarily comment out the last completion. The output displayed `Audit progress: 66.7%`, `Checks remaining: 1`, and `Remaining checks: Page title`.
+- Case-study artefact (pending) — Pair the blank `Remaining checks:` label from Exercise 001.24 with the new completion message, and include the one-check run to show that the checklist still identifies what's left.
+
+## Exercise 001.26 · Read the checklist from a text file
+
+- Goal — Let a reviewer edit the checklist in `audit_checks.txt` without editing Python code.
+- Approach — Open the file in read-only mode with `with open(...)`. Save the string returned by `.read()` as `check_text`, then split that saved string on commas after the file closes.
+- Learning — The open file, its text, and the list of check names are different values. `.split(',')` acts on the saved text.
+- Verified output — The terminal displayed `['Page title', 'Image alt text', 'Heading order']`.
+- Case-study artefact (pending) — Capture `audit_checks.txt` beside the terminal output to show how editable checklist text becomes a list Python can use.
+
+## Exercise 001.27 · Verify the checklist follows the text file
+
+- Goal — Verify that a reviewer can rename a check by editing `audit_checks.txt` while keeping the Python code the same.
+- Approach — Replace `Page title` with `Page title and description` and leave the two commas and other names in place.
+- Verified output — The terminal displayed `['Page title and description', 'Image alt text', 'Heading order']`. The first name changed and the printed list still contained three items.
+- Case-study artefact (pending) — Put the before-and-after terminal lists alongside the text-file diff to show what changed when the checklist was edited.
