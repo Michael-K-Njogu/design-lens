@@ -229,3 +229,19 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Learning — `len(audit_checks)` supplies the count for the condition. `remaining_text` supplies the names for the in-progress message.
 - Verified output — With the four-check file, the report ended with `Remaining checks: Page title and description, Heading order`. With the one-check file, it ended with `All audit checks are complete`.
 - Case-study artefact (pending) — Show the two saved reports side by side to illustrate how the same report communicates what is left or confirms completion.
+
+## Exercise 001.37 · Test whether an empty run updates the saved report
+
+- Goal — Check that the saved report reflects the latest run when the checklist file is empty.
+- Approach — Start with a saved report from the completed one-check run. Empty `audit_checks.txt`, rerun the script, and compare the terminal with the saved report.
+- Verified output — The terminal displayed `No audit checks found`. The saved report still ended with `All audit checks are complete`.
+- Cause — The empty-file branch prints a message and skips the write block in `else`, so the report still describes the earlier run.
+- Case-study artefact (pending) — Capture the terminal message and the last line of the saved report side by side to show how testing exposed an out-of-date report.
+
+## Exercise 001.38 · Save a fresh report for either checklist state
+
+- Goal — Make `audit_progress.txt` reflect the latest run, even when the checklist is empty.
+- Debugging — The first attempt put the empty-file message inside the check for a completed audit and left the write inside the non-empty branch. An empty run still skipped the write and left the old report on disk.
+- Approach — Assign `report_summary` in both branches of the outer `if`/`else`. Align `with open(..., mode='w')` with the outer `if` so both paths reach the same write. Keep `.write(report_summary)` indented inside `with`.
+- Verified output — The empty file replaced the previous report with `No audit checks found`. Restoring four checks produced a detailed report with `Audit progress: 50.0%` and `Checks remaining: 2`.
+- Case-study artefact (pending) — Pair the stale report from Exercise 001.37 with the corrected empty-file report to show how moving the write made the saved output reflect the latest run.
