@@ -159,3 +159,73 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Replace `Page title` with `Page title and description` and leave the two commas and other names in place.
 - Verified output — The terminal displayed `['Page title and description', 'Image alt text', 'Heading order']`. The first name changed and the printed list still contained three items.
 - Case-study artefact (pending) — Put the before-and-after terminal lists alongside the text-file diff to show what changed when the checklist was edited.
+
+## Exercise 001.28 · Test a longer checklist
+
+- Goal — Verify that the progress summary uses the starting count from the file when a check is added.
+- Approach — Append `Colour contrast` to `audit_checks.txt` and rerun the same Python code. `.pop(1)` still removes `Image alt text`, and the later `.pop()` now removes `Colour contrast` because it is the last item.
+- Verified output — `Completed checks: Image alt text, Colour contrast`, `Audit progress: 50.0%`, `Checks remaining: 2`, and `Remaining checks: Page title and description, Heading order`.
+- Case-study artefact (pending) — Show the single-line change in `audit_checks.txt` beside the terminal summary to demonstrate that adding a check updates the progress calculation and changes which item the last-item removal selects.
+
+## Exercise 001.29 · Handle a one-check checklist
+
+- Goal — Let the script process a one-check file and preserve the behaviour verified with four checks.
+- Debugging — The one-check run raised `IndexError: pop index out of range` at `audit_checks.pop(1)`. The only item was at index `0`.
+- Approach — Use `if len(audit_checks) > 1:` before removing the second item. Keep the operations that use `finished_check` inside that block. The later `.pop()` can then handle the single available check.
+- Verified with one check — `Page title and description` was completed, progress reached `100.0%`, and zero checks remained.
+- Verified with four checks — `Image alt text` and `Colour contrast` were completed, progress was `50.0%`, and `Page title and description` and `Heading order` remained.
+- Case-study artefact (pending) — Pair the original traceback with the successful one-check rerun to show how testing a shorter input led to a fix.
+
+## Exercise 001.30 · Test an empty checklist file
+
+- Goal — Check what the reviewer sees when the checklist file starts empty.
+- Verified output — The parsed list was `['']`. The summary displayed a blank `Completed checks:` line, `Audit progress: 100.0%`, `Checks remaining: 0`, and `All audit checks are complete`.
+- Cause — Splitting an empty string with `.split(',')` returns a one-item list containing an empty string. The later `.pop()` removes that item, so the script treats it as a completed check.
+- Case-study artefact (pending) — Capture the empty file and the `100.0%` summary together to show how an edge-case test exposed a misleading result.
+
+## Exercise 001.31 · Handle an empty checklist file
+
+- Goal — Give the reviewer a clear message when the checklist file is empty.
+- Approach — Compare `check_text` with `''` before splitting. Display `No audit checks found` for an empty file and run the checklist processing inside `else` when the file contains text.
+- Debugging — The first run printed the message, then raised `NameError` at `check_count = len(audit_checks)`. Python reached that line even though it had skipped the assignment to `audit_checks`. Moving the dependent lines inside `else` fixed the error.
+- Verified output — The empty file displayed `No audit checks found` and skipped the progress summary. The restored four-check file displayed `Audit progress: 50.0%` and `Checks remaining: 2`.
+- Case-study artefact (pending) — Pair the misleading `100.0%` summary from Exercise 001.30 with the corrected empty-file message to show how testing changed what reviewers see.
+
+## Exercise 001.32 · Test a whitespace-only checklist file
+
+- Goal — Check what the reviewer sees when the file looks blank but contains three spaces.
+- Approach — Replace the checklist with exactly three spaces and rerun the existing script.
+- Verified output — The parsed list was `['   ']`. The script displayed a blank-looking `Completed checks:` line, `Audit progress: 100.0%`, `Checks remaining: 0`, and `All audit checks are complete`.
+- Cause — Three spaces make `check_text == ''` false. Splitting on commas preserves the spaces as one item, which the later `.pop()` treats as a check.
+- Case-study artefact (pending) — Capture the printed list and the `100.0%` summary together to show why testing a completely empty file missed this case.
+
+## Exercise 001.33 · Trim whitespace before parsing the checklist
+
+- Goal — Treat a spaces-only file as empty and preserve valid check names.
+- Approach — Store `check_text.strip()` in `clean_text`. Use the trimmed string for the empty-file comparison and for `.split(',')`. `.strip()` removes whitespace at the edges of the file text and keeps spaces inside check names.
+- Verified with three spaces — The script displayed `No audit checks found`.
+- Verified with leading spaces and four checks — The summary displayed `Audit progress: 50.0%`, `Checks remaining: 2`, and `Remaining checks: Page title and description, Heading order`.
+- Case-study artefact (pending) — Pair the false `100.0%` result from Exercise 001.32 with the corrected spaces-only run to show what trimming changed.
+
+## Exercise 001.34 · Save the progress summary to a text file
+
+- Goal — Give reviewers a progress summary they can keep or share after the terminal session.
+- Approach — Store the formatted two-line string in `progress_summary`, print it, then write the same string to `audit_progress.txt` using `with open(..., mode='w')` and `.write(progress_summary)`.
+- Learning — `.write()` returns the number of characters written. The summary itself stays in `progress_summary`.
+- Verified output — `audit_progress.txt` contained `Audit progress: 50.0%` and `Checks remaining: 2`, matching the terminal summary.
+- Case-study artefact (pending) — Show `audit_progress.txt` alongside the matching terminal output to demonstrate how the script produces a report a reviewer can keep.
+
+## Exercise 001.35 · Add completed checks to the saved report
+
+- Goal — Let a reviewer see which checks were completed alongside the progress percentage and remaining count.
+- Approach — Use an f-string to combine `progress_summary`, a line break, and the labelled `completed_text` into `report_summary`. Pass that full string to `.write()`.
+- Verified output — `audit_progress.txt` contained `Audit progress: 50.0%`, `Checks remaining: 2`, and `Completed checks: Image alt text, Colour contrast`, on separate lines.
+- Case-study artefact (pending) — Pair the two-line report from Exercise 001.34 with the three-line report to show how the saved output gained detail useful to a reviewer.
+
+## Exercise 001.36 · Share the remaining-checks message
+
+- Goal — Give reviewers the same status message in the terminal and the saved report.
+- Approach — Assign `remaining_summary` in both branches of the checklist conditional. Print it after the conditional and include it in `report_summary` before writing the file.
+- Learning — `len(audit_checks)` supplies the count for the condition. `remaining_text` supplies the names for the in-progress message.
+- Verified output — With the four-check file, the report ended with `Remaining checks: Page title and description, Heading order`. With the one-check file, it ended with `All audit checks are complete`.
+- Case-study artefact (pending) — Show the two saved reports side by side to illustrate how the same report communicates what is left or confirms completion.
