@@ -403,3 +403,10 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Verified without a location — `Page title and description: Page description is absent`.
 - Verified with a location — `Image alt text: Image alt text is absent (Location: Home page, hero image)`.
 - Case-study artefact (pending) — Capture both finding lines in the same report to show how a location makes a finding easier to follow up on and how a finding reads when the location is skipped.
+
+## Exercise 001.60 · Save an optional suggested follow-up
+
+- Goal — Give reviewers a way to suggest a next action for a finding, with or without a location.
+- Approach — Ask for the follow-up after the location block. Trim the response and add a `Follow-up:` line only when it contains text. Append the completed finding once.
+- Verified output — The page-description finding included `Location: Homepage` and had no follow-up. The image finding had no location and showed `Follow-up: Add image alt text to the hero image` on the next line.
+- Case-study artefact (pending) — Capture the two findings in one report to show how the optional fields help someone locate an issue or act on it.
