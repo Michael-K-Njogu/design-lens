@@ -245,3 +245,77 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Assign `report_summary` in both branches of the outer `if`/`else`. Align `with open(..., mode='w')` with the outer `if` so both paths reach the same write. Keep `.write(report_summary)` indented inside `with`.
 - Verified output — The empty file replaced the previous report with `No audit checks found`. Restoring four checks produced a detailed report with `Audit progress: 50.0%` and `Checks remaining: 2`.
 - Case-study artefact (pending) — Pair the stale report from Exercise 001.37 with the corrected empty-file report to show how moving the write made the saved output reflect the latest run.
+
+## Exercise 001.39 · Ask the reviewer whether to complete a check
+
+- Goal — Let the reviewer decide whether the script marks `Image alt text` complete in the four-check example.
+- Approach — Use `input()` to store the typed answer as a string. After confirming that typing `no` stored `'no'`, use `if reviewer_answer == 'yes':` to control the removal and completion record. The later removal of `Colour contrast` still runs automatically.
+- Verified output — Answering `no` recorded `Colour contrast` as completed. Answering `yes` produced `Completed checks: Image alt text, Colour contrast`.
+- Case-study artefact (pending) — Capture each terminal answer and the corresponding completed-check line. Save the first capture before the next run overwrites the report.
+
+## Exercise 001.40 · Ask before completing the last check
+
+- Goal — Let the reviewer decide whether to complete the last available check, including when the file starts with only one check.
+- Approach — Use `audit_checks[-1]` to name the last check in the prompt. Run `.pop()` and record its return value only when the answer is `'yes'`.
+- Debugging — With one check, `check_count > 1` was false, so the last-check prompt was skipped. Moving that block outside the first guard and keeping it inside the non-empty-file branch made the prompt reachable.
+- Verified output — Answering `no` twice with four checks produced `0.0%` progress and four remaining checks. After the indentation fix, the one-check prompt named `Page title and description`. Answering `yes` recorded it as completed and produced `100.0%` progress with zero remaining checks.
+- Case-study artefact (pending) — Capture the one-check prompt beside its saved report to show how the reviewer’s answer drives the completion result.
+
+## Exercise 001.41 · Visit every check with a `for` loop
+
+- Goal — Visit every check in the file in order without writing a separate line for each one.
+- Approach — Add `for check_name in audit_checks:` after parsing, with `print(check_name)` inside the loop. On each pass, Python assigns the current check name to `check_name` before printing it.
+- Verified output — The loop printed four lines before the first prompt: `Page title and description`, `Image alt text`, `Heading order`, and `Colour contrast`.
+- Case-study artefact (pending) — Capture the four printed names alongside the two-line loop to show the first step toward prompting for every check.
+
+## Exercise 001.42 · Ask about every check
+
+- Goal — Give every checklist item a completion prompt in file order.
+- Approach — Replace `print(check_name)` in the `for` loop with an `input()` call. The f-string inserts the current check name, and `reviewer_answer` stores the typed response for that pass.
+- Verified output — The loop showed four prompts. The first two named `Page title and description` and `Image alt text`.
+- Current behaviour — The loop collects answers. The earlier position-based prompts still handle updates to the report.
+
+## Exercise 001.43 · Record each answer and update the report
+
+- Goal — Use the answer to each prompt to decide which checks the report lists as completed or remaining.
+- Approach — Keep `audit_checks` intact as the list the loop visits. Append the current `check_name` to `completed_checks` for `'yes'` and to `remaining_checks` otherwise. Use the two result lists to build the report and keep `check_count` as the starting total.
+- Debugging — Calling `.pop()` in the loop removed the last check instead of recording the check named in the prompt, and changing the list mid-loop could skip checks. The old `check_count > 1` guard also prevented the loop from asking about a single check. Appending `check_name` and removing the old guard resolved those issues.
+- Verified with four checks — Answers `yes`, `no`, `yes`, `no` produced `50.0%` progress. `Page title and description` and `Heading order` were completed. `Image alt text` and `Colour contrast` remained.
+- Verified with one check — Answering `no` for `Page title and description` produced `0.0%` progress and one remaining check, named in the report.
+- Case-study artefact (pending) — Pair the four terminal prompts and answers with the saved report to show how every answer is reflected in the completed and remaining lists.
+
+## Exercise 001.44 · Accept uppercase answers and extra spaces
+
+- Goal — Accept a reviewer’s yes even when they type uppercase letters or add surrounding spaces.
+- Approach — Use `reviewer_answer.strip().lower()` to remove surrounding whitespace and convert the letters to lowercase. Compare the resulting `clean_answer` with `'yes'`.
+- Verified output — Typing ` YES ` for `Page title and description` produced `100.0%` progress, zero remaining checks, and `Completed checks: Page title and description`.
+- Case-study artefact (pending) — Show the answer as entered and its saved completion result. Annotate the surrounding spaces if they are hard to see in the terminal capture.
+
+## Exercise 001.45 · Distinguish `no` from an unrecognized answer
+
+- Goal — Give reviewers different feedback for intentionally skipping a check and entering an unrecognized answer.
+- Approach — Use `if` for `'yes'`, `elif` for `'no'`, and `else` for any other answer. Put the check in `remaining_checks` on both the `'no'` and unrecognized-answer paths so it stays in the report.
+- Verified with `maybe` — The terminal displayed `Please answer 'yes' or 'no'. Page title and description remains open.` The saved report listed `Page title and description` under `Remaining checks`.
+- Verified with `no` — The terminal displayed `Page title and description skipped`.
+- Case-study artefact (pending) — Pair the `maybe` and `no` terminal runs to show how the prompt distinguishes a typo from a deliberate skip.
+
+## Exercise 001.46 · Retry a blank answer with a `while` loop
+
+- Goal — Let a reviewer correct a blank answer before moving on to the next check.
+- Approach — Use `while clean_answer == '':` to retry. Read and clean the new answer inside the loop before Python checks the condition again.
+- Debugging — The first attempt updated `reviewer_answer` but left `clean_answer` empty. This kept the retry condition true. Updating `clean_answer` inside the loop let it exit after a nonblank answer.
+- Verified output — Pressing Enter at the first prompt triggered one retry. Entering `YES` at the retry completed the only check, and the saved report confirmed that all audit checks were complete.
+- Case-study artefact (pending) — Capture the blank submission, the single retry, and the resulting report to show how the reviewer can recover without losing their place.
+
+## Exercise 001.47 · Retry unrecognized answers
+
+- Goal — Let the reviewer correct an unrecognized answer while staying on the same check.
+- Approach — Use `while clean_answer != 'yes' and clean_answer != 'no':` to retry when both comparisons are true. Either accepted answer makes the condition false and ends the loop.
+- Verified output — Entering `maybe` triggered one retry. Entering `no` at that retry ended the loop, and the saved report showed one check remaining.
+- Case-study artefact (pending) — Capture the `maybe` and `no` inputs in the same terminal run beside the saved remaining count to show how the reviewer corrected the answer without losing their place.
+
+## Exercise 001.48 · Simplify the decision after validation
+
+- Goal — Record the reviewer’s answer using the two outcomes that can reach the code after the retry loop.
+- Approach — Keep the retry loop for unrecognized answers. Once it ends, use `if clean_answer == 'yes':` to record completion and `else` to record a skip, since only `'yes'` and `'no'` can get past validation.
+- Verified with one check — Answering `yes` produced 100% progress and zero remaining checks. Answering `maybe` followed by `no` produced `0.0%` progress and one remaining check.
