@@ -365,3 +365,18 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Verified with `, ,` — The saved report contained only `No audit checks found`.
 - Verified with `Page title, Image alt text,` — The script showed exactly two prompts. Answering `yes` and then `no` produced `50.0%` progress and one remaining check.
 - Case-study artefact (pending) — Pair the division-by-zero traceback with the corrected report for the same input to show the effect of checking the cleaned list.
+
+## Exercise 001.55 · Ask for an optional audit note
+
+- Goal — Give reviewers a chance to record an observation after completing a check.
+- Approach — Place an `input()` prompt inside the `'yes'` branch. Use an f-string to name the current check and tell the reviewer they can press Enter to skip the note.
+- Verified output — Answering `yes` showed the note prompt. Pressing Enter without typing still completed the check. Answering `no` moved on without showing a note prompt.
+- Next step — Keep nonempty notes with their check names and include them in the saved report.
+
+## Exercise 001.56 · Keep notes with their check names
+
+- Goal — Keep each reviewer note attached to its check and skip notes that contain only whitespace.
+- Approach — Create `findings` before the review loop. Trim each note with `.strip()`, check that it differs from `''`, and append a formatted string containing the check name and note.
+- Verified with two notes — The printed list showed separate notes for `Page title and description` and `Image alt text`, in review order.
+- Verified with a spaces-only note — The printed list contained only `Image alt text: Image alt text is vague and not descriptive`.
+- Case-study artefact (pending) — Capture the note prompts and the printed list from the spaces-only test to show that the notes are optional and still attached to the right check.
