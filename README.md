@@ -36,7 +36,7 @@ See [ROADMAP.md](ROADMAP.md) for individual tasks and their progress.
 | Manual checklist and progress report | Complete | Load check names from a text file, ask about each check, and save completed and remaining items with a progress count. |
 | Input and file handling | Complete for the current checklist format | Retry unrecognised answers, handle missing files, and exclude blank entries before calculating progress. |
 | Learning case study | In progress | Document decisions, debugging, and verified outputs in the learning log. Collect selected screenshots and before-and-after examples for the case study. |
-| Findings and evidence | In progress | Reviewers can enter optional notes tied to check names. Saving those notes in the report is next. |
+| Findings and evidence | Complete | Save reviewer notes with their check names and include locations and suggested follow-ups when provided. |
 | Automated page checks | Planned | Explore basic checks against page HTML, such as detecting images with a missing `alt` attribute. Keep findings that require human judgement in the manual workflow. |
 
 ## Learning and case study
