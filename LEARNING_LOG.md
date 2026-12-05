@@ -327,3 +327,41 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Verified output — The traceback pointed to the `open()` call on line 10 and ended with `FileNotFoundError: [Errno 2] No such file or directory: 'audit_checks_missing_test.txt'`.
 - Learning — A missing file fails at `open()`, before `.read()` and before the empty-text check. An existing empty file opens successfully and `.read()` returns `''`.
 - Case-study artefact (pending) — Capture this traceback as the before example for a setup message that tells a reviewer how to create their local checklist.
+
+## Exercise 001.50 · Handle a missing checklist file
+
+- Goal — Tell the reviewer how to restore the default checklist if it is missing and keep the saved report current.
+- Approach — Read the checklist inside `try`, assign the recovery message to `report_summary` inside `except FileNotFoundError`, and process the checklist in `else` after a successful read. Write the report outside the conditional so either outcome reaches it.
+- Debugging — The first missing-file run printed the message but left the previous report on disk because the write was still inside `else`. Moving the write and assigning the message in `except` fixed the mismatch.
+- Verified output — With a missing input, the saved report said `Checklist file is missing. Please restore audit_checks.txt in the project folder.` Restoring the real input and answering `yes` to every prompt replaced that message with `100.0%` progress and zero remaining checks.
+- Case-study artefact (pending) — Pair the original traceback from Exercise 001.49 with the new recovery message in the terminal and saved report.
+
+## Exercise 001.51 · Spot an empty checklist entry
+
+- Goal — Check how DesignLens handles a space after a comma and a trailing comma in the checklist file.
+- Approach — Save `Page title, Image alt text,` and answer `no` to each prompt. Splitting at commas preserves the leading space on the second name and produces an empty string after the last comma.
+- Verified output — The third prompt displayed `<>` where the check name should be. The saved report displayed `Checks remaining: 3` for a file with two named checks.
+- Case-study artefact (pending) — Capture the checklist line, the empty prompt, and the remaining count as the before example for cleaning individual entries.
+
+## Exercise 001.52 · Trim check names and skip empty entries
+
+- Goal — Show one prompt per named check, even when the checklist line contains extra spaces or a trailing comma.
+- Approach — Split the text into `raw_checks`, then loop over those strings. Trim each one with `.strip()` and append it to `audit_checks` only when it differs from `''`. Count the cleaned list after the loop.
+- Verified output — `Page title, Image alt text,` produced two prompts, `Page title` and `Image alt text`. After answering `no` to both, the saved report showed `Checks remaining: 2`.
+- Case-study artefact (pending) — Pair this run with Exercise 001.51 to show how the same input went from three prompts, including an empty one, to two named checks.
+
+## Exercise 001.53 · Test a checklist with separators and no names
+
+- Goal — Find out what happens when a file contains commas and spaces but no named checks.
+- Approach — Use `, ,` as the checklist and trace the parsing before running the script. Splitting produces `['', ' ', '']`, and trimming and filtering leaves `audit_checks` as `[]`.
+- Verified output — Python raised `ZeroDivisionError: division by zero` at the progress calculation because the cleaned checklist had zero checks.
+- Case-study artefact (pending) — Capture the input and traceback to show how a file can contain text while yielding no valid checks.
+
+## Exercise 001.54 · Check for valid names after cleaning
+
+- Goal — Show `No audit checks found` when cleaning leaves zero named checks, even if the file contains commas.
+- Approach — Finish building `audit_checks` before testing its length. Keep the review loop and progress calculation under `else` so they only run when there are checks to review.
+- Debugging — The first edit left the progress calculation in the zero-check branch. Adding the matching `else` separated that calculation from the empty-list message.
+- Verified with `, ,` — The saved report contained only `No audit checks found`.
+- Verified with `Page title, Image alt text,` — The script showed exactly two prompts. Answering `yes` and then `no` produced `50.0%` progress and one remaining check.
+- Case-study artefact (pending) — Pair the division-by-zero traceback with the corrected report for the same input to show the effect of checking the cleaned list.
