@@ -1,0 +1,47 @@
+# DesignLens Roadmap
+
+This roadmap tracks product tasks and their progress. See the [README](README.md) for the project overview and the [learning log](LEARNING_LOG.md) for exercise results, debugging notes, and case-study evidence.
+
+## Python foundations · Complete
+
+- [x] Verify that the terminal and VS Code use the same Python interpreter and run the first script.
+- [x] Build a checklist with variables, strings, and lists. Practise indexing, slicing, and updating it.
+- [x] Calculate and format a progress summary from the completed and remaining counts.
+
+## Manual checklist and progress report · Complete
+
+- [x] Load check names from the tracked `audit_checks.txt` so reviewers can edit the checklist without changing Python code.
+- [x] Prompt for every check in file order and record the reviewer's answer in the completed or remaining list.
+- [x] Save the progress percentage, remaining count, and check names in `audit_progress.txt`.
+- [x] Display a clear completion message when every check has been reviewed.
+- [x] Verify the report with one check and with a mix of completed and remaining checks.
+
+## Input and file handling · Complete for the current checklist format
+
+- [x] Accept `yes` and `no` with different capitalisation or surrounding spaces.
+- [x] Retry blank and unrecognised answers on the same check.
+- [x] Trim check names and skip blank entries from extra or trailing commas.
+- [x] Detect when cleaning leaves no valid checks and save `No audit checks found`.
+- [x] Show and save a recovery message when `audit_checks.txt` is missing.
+- [x] Verify that an empty or missing checklist replaces the previous report with the current run's message.
+
+## Findings and evidence · In progress
+
+- [x] Prompt for an optional note when a reviewer marks a check complete.
+- [x] Attach each nonempty note to its check name and skip spaces-only notes.
+- [x] Verify that notes are collected in review order.
+- [ ] Include findings in the saved report.
+- [ ] Verify the saved report with multiple notes and with no notes.
+- [ ] Let reviewers record where a finding occurs and what follow-up they suggest.
+
+## Learning case study · In progress
+
+- [x] Record milestone goals, debugging decisions, and verified outcomes in `LEARNING_LOG.md`.
+- [x] Document the project's purpose, setup, and current behaviour in `README.md`.
+- [ ] Collect and link selected artefacts, such as the empty-check error and corrected report or the interactive prompts and saved results.
+- [ ] Draft the case study around the learning decisions and the reviewer workflow they made possible.
+
+## Automated page checks · Planned
+
+- [ ] Explore basic checks against page HTML, starting with a check such as detecting images with a missing `alt` attribute.
+- [ ] Define how the report will show automated results alongside checks that require human judgement.
