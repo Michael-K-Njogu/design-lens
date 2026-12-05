@@ -55,6 +55,8 @@ Explain issues before suggesting corrections.
 
 ## Documentation
 
+- Use `ROADMAP.md` to track granular product tasks under the relevant milestone. Add new agreed tasks as unchecked items, check them off once the outcome is verified, and update the milestone status as progress changes.
+- Keep `README.md` at the milestone-summary level and link to `ROADMAP.md` for task-level progress. Record exercise details and verification evidence in `LEARNING_LOG.md`.
 - Use `LEARNING_LOG.md` as the source for a portfolio case study showing how the developer learned Python while building a useful UX and accessibility auditing tool.
 - At the end of each learning milestone, add an entry with the exercise number or milestone name, the goal, what the developer tried, and how they verified the result. Capture discoveries, mistakes, debugging steps, and the reasons behind decisions when they shaped the outcome.
 - Capture important evidence when it happens, especially when an error, design decision, or early result may be hard to reproduce later. At the end of a milestone, connect the learning to the product problem or user need it helps address where that connection exists.
