@@ -30,9 +30,11 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Prompt for an optional note when a reviewer marks a check complete.
 - [x] Attach each nonempty note to its check name and skip spaces-only notes.
 - [x] Verify that notes are collected in review order.
-- [ ] Include findings in the saved report.
-- [ ] Verify the saved report with multiple notes and with no notes.
-- [ ] Let reviewers record where a finding occurs and what follow-up they suggest.
+- [x] Include findings in the saved report.
+- [x] Verify the saved report with multiple notes and with no notes.
+- [x] Ask for an optional location when the reviewer enters a finding note.
+- [x] Include the location alongside its finding in the saved report.
+- [ ] Let reviewers record a suggested follow-up for a finding.
 
 ## Learning case study · In progress
 
