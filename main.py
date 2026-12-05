@@ -3,55 +3,57 @@
 project_name = 'DesignLens' 
 greeting = f'Hello, {project_name}!'
 
-# Print the greeting message to the console
-print(greeting)
-
 # Display the greeting using an f-string
 print(f'Hello, {project_name}!')
 
-# Display the greeting using the format method
-print('Hello, {}!'.format(project_name))
-
+# Open audit_checks.txt in read more ('r')
 with open('audit_checks.txt', mode='r') as checklist_file:
-    check_text = checklist_file.read()
+    check_text = checklist_file.read() # return the file contents as a string
 
-audit_checks = check_text.split(',')
-print(audit_checks)
+# remove whitespace from the start and end
+clean_text = check_text.strip()
 
-check_count = len(audit_checks)
-
-completed_checks = []
-
-finished_check = audit_checks.pop(1)
-len(audit_checks)
-print(f'{finished_check} has been completed. {len(audit_checks)} audit checks remain.')
-
-completed_checks.append(finished_check)
-print(completed_checks)
-print(audit_checks)
-
-alphabetical_checks = audit_checks[:]
-alphabetical_checks.sort()
-print(audit_checks)
-print(alphabetical_checks)
-
-finished_check_3 = audit_checks.pop()
-completed_checks.append(finished_check_3)
-
-completed_text = ', '.join(completed_checks)
-print(f'Completed checks: {completed_text}')
-
-remaining_text = ', '.join(audit_checks)
-print(f'Remaining checks: {remaining_text}')
-
-completed_count = check_count - len(audit_checks)
-completion_percentage = completed_count / check_count * 100
-
-print('Audit progress: {:1.1f}%\nChecks remaining: {}'.format(completion_percentage, len(audit_checks)))
-
-if len(audit_checks) == 0:
-    print('All audit checks are complete')
+# Check if the file is empty; if not, build the report
+if clean_text == '':
+    report_summary = 'No audit checks found'
+    print(report_summary)
 else:
-    print(f'Remaining checks: {remaining_text}')
+    audit_checks = clean_text.split(',')
+    check_count = len(audit_checks)
+    
+    completed_checks = [] 
+    remaining_checks = []  
+
+    for check_name in audit_checks:
+        reviewer_answer = input(f'Mark <{check_name}> as complete? (yes/no):')
+        clean_answer = reviewer_answer.strip().lower()
+        while clean_answer != 'yes' and clean_answer != 'no':
+            reviewer_answer = input('Please answer yes or no:')
+            clean_answer = reviewer_answer.strip().lower()
+        if clean_answer == 'yes':
+            completed_checks.append(check_name)  
+            print(f'{check_name} completed')
+        else:
+            remaining_checks.append(check_name)
+            print(f'{check_name} skipped')
+     
+
+    completed_text = ', '.join(completed_checks)
+    remaining_text = ', '.join(remaining_checks)
+
+    completed_count = len(completed_checks)
+    completion_percentage = completed_count / check_count * 100
+
+    progress_summary = 'Audit progress: {:1.1f}%\nChecks remaining: {}'.format(completion_percentage, len(remaining_checks))
+
+    if len(remaining_checks) == 0:
+        remaining_summary = 'All audit checks are complete'
+    else:
+        remaining_summary = f'Remaining checks: {remaining_text}'
+
+    report_summary = f'{progress_summary}\nCompleted checks: {completed_text}\n{remaining_summary}'
+
+with open('audit_progress.txt', mode='w') as audit_progress_file:
+    audit_progress_file.write(report_summary)    
 
 
