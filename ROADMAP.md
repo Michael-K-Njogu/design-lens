@@ -25,7 +25,7 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Show and save a recovery message when `audit_checks.txt` is missing.
 - [x] Verify that an empty or missing checklist replaces the previous report with the current run's message.
 
-## Findings and evidence · In progress
+## Findings and evidence · Complete
 
 - [x] Prompt for an optional note when a reviewer marks a check complete.
 - [x] Attach each nonempty note to its check name and skip spaces-only notes.
@@ -34,7 +34,7 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Verify the saved report with multiple notes and with no notes.
 - [x] Ask for an optional location when the reviewer enters a finding note.
 - [x] Include the location alongside its finding in the saved report.
-- [ ] Let reviewers record a suggested follow-up for a finding.
+- [x] Include an optional suggested follow-up in the saved report, even when the location is skipped.
 
 ## Learning case study · In progress
 
