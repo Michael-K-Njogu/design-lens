@@ -319,3 +319,11 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Record the reviewer’s answer using the two outcomes that can reach the code after the retry loop.
 - Approach — Keep the retry loop for unrecognized answers. Once it ends, use `if clean_answer == 'yes':` to record completion and `else` to record a skip, since only `'yes'` and `'no'` can get past validation.
 - Verified with one check — Answering `yes` produced 100% progress and zero remaining checks. Answering `maybe` followed by `no` produced `0.0%` progress and one remaining check.
+
+## Exercise 001.49 · Test a missing local checklist
+
+- Goal — Find out what a reviewer sees if they run DesignLens before creating their local checklist from the tracked example.
+- Approach — Temporarily point `open()` at `audit_checks_missing_test.txt` to simulate a missing file without editing the local checklist.
+- Verified output — The traceback pointed to the `open()` call on line 10 and ended with `FileNotFoundError: [Errno 2] No such file or directory: 'audit_checks_missing_test.txt'`.
+- Learning — A missing file fails at `open()`, before `.read()` and before the empty-text check. An existing empty file opens successfully and `.read()` returns `''`.
+- Case-study artefact (pending) — Capture this traceback as the before example for a setup message that tells a reviewer how to create their local checklist.
