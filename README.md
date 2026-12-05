@@ -28,13 +28,15 @@ Remaining checks: Image alt text
 
 ## Roadmap
 
+See [ROADMAP.md](ROADMAP.md) for individual tasks and their progress.
+
 | Milestone | Progress | Outcome |
 | --- | --- | --- |
 | Python foundations | Complete | Set up the project and used strings, lists, conditionals, and loops to build the first checklist. |
 | Manual checklist and progress report | Complete | Load check names from a text file, ask about each check, and save completed and remaining items with a progress count. |
 | Input and file handling | Complete for the current checklist format | Retry unrecognised answers, handle missing files, and exclude blank entries before calculating progress. |
 | Learning case study | In progress | Document decisions, debugging, and verified outputs in the learning log. Collect selected screenshots and before-and-after examples for the case study. |
-| Findings and evidence | Proposed next | Let reviewers capture an observation, its location, and a suggested follow-up for a check. |
+| Findings and evidence | In progress | Reviewers can enter optional notes tied to check names. Saving those notes in the report is next. |
 | Automated page checks | Planned | Explore basic checks against page HTML, such as detecting images with a missing `alt` attribute. Keep findings that require human judgement in the manual workflow. |
 
 ## Learning and case study
