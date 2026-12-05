@@ -380,3 +380,26 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Verified with two notes — The printed list showed separate notes for `Page title and description` and `Image alt text`, in review order.
 - Verified with a spaces-only note — The printed list contained only `Image alt text: Image alt text is vague and not descriptive`.
 - Case-study artefact (pending) — Capture the note prompts and the printed list from the spaces-only test to show that the notes are optional and still attached to the right check.
+
+## Exercise 001.57 · Include findings in the saved report
+
+- Goal — Save reviewer notes alongside progress so the report preserves what the reviewer observed.
+- Approach — Join the notes with `\n`. When the joined string contains text, use an f-string to keep the existing report and add a `Findings:` heading with one note per line.
+- Verified with two notes — The saved report showed the notes for `Page title and description` and `Image alt text` on separate lines, in review order.
+- Verified with no notes — The saved report showed `100.0%` progress, zero remaining checks, both completed names, and the completion message. It omitted the `Findings:` heading.
+- Case-study artefact (pending) — Pair the two reports to show how observations are preserved when entered and how the report reads when both notes are skipped.
+
+## Exercise 001.58 · Ask where a finding occurs
+
+- Goal — Give reviewers a way to say where they observed a finding so someone else can locate it.
+- Approach — Place the optional location `input()` inside `if finding_note != '':`. The prompt appears only after the reviewer enters a finding note.
+- Verified output — Skipping the first note produced no location prompt. Entering a note for `Image alt text` triggered the location prompt for that check.
+- Next step — Include the entered location alongside its finding in the saved report.
+
+## Exercise 001.59 · Include optional locations in the report
+
+- Goal — Help someone locate an issue while letting the reviewer skip the location when it adds little detail.
+- Approach — Build `finding_line` from the check name and note. Trim the location and extend the line only when that location contains text. Append the finished line once.
+- Verified without a location — `Page title and description: Page description is absent`.
+- Verified with a location — `Image alt text: Image alt text is absent (Location: Home page, hero image)`.
+- Case-study artefact (pending) — Capture both finding lines in the same report to show how a location makes a finding easier to follow up on and how a finding reads when the location is skipped.
