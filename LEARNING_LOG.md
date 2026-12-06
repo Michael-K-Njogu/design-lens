@@ -410,3 +410,30 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Ask for the follow-up after the location block. Trim the response and add a `Follow-up:` line only when it contains text. Append the completed finding once.
 - Verified output — The page-description finding included `Location: Homepage` and had no follow-up. The image finding had no location and showed `Follow-up: Add image alt text to the hero image` on the next line.
 - Case-study artefact (pending) — Capture the two findings in one report to show how the optional fields help someone locate an issue or act on it.
+
+## Exercise 001.61 · Define the missing-alt check and read sample HTML
+
+- Goal — Define a rule that flags image tags with a missing `alt` attribute and prepare a local test input.
+- Approach — Create `sample_page.html` with a filled `alt`, an empty `alt`, and a missing `alt`. Read it as one string in `inspect_html.py` using `with open(...)` and `.read()`.
+- Verified output — The terminal printed all three tags and preserved `alt=""` on `divider.png`. The expected finding for the future detector is `team.jpg`, the only tag without the attribute.
+- Case-study artefact (pending) — Pair the three sample tags with the detector output once detection is implemented to show which case the rule flags.
+
+## Exercise 001.62 · Import the HTML parser
+
+- Goal — Make Python’s HTML parser available in `inspect_html.py`.
+- Approach — Add `from html.parser import HTMLParser` above the existing file-reading code. The import brings the `HTMLParser` name into the script for later use.
+- Verified output — Running `python3 inspect_html.py` still printed the same three image tags, confirming that the import succeeded and the file-reading code still ran.
+
+## Exercise 001.63 · Recognise image tags with the HTML parser
+
+- Goal — Verify that Python can recognise individual tags in the sample HTML.
+- Approach — Define `TagPrinter` using `HTMLParser`. Give it a `handle_starttag` method that prints the tag name, then create a parser and feed it the file contents.
+- Learning — Defining the class prepares the handler. Feeding the parser HTML causes it to call the handler for each opening tag.
+- Verified output — Running `python3 inspect_html.py` printed `img` three times, matching the three sample images.
+
+## Exercise 001.64 · Inspect parsed image attributes
+
+- Goal — See how the parser represents a present but empty `alt` attribute and a missing one.
+- Approach — In `handle_starttag`, print `attrs` only when `tag == 'img'`. Each entry in the list is a tuple containing an attribute name and its value.
+- Verified output — `divider.png` produced `[('src', 'divider.png'), ('alt', '')]`. `team.jpg` produced `[('src', 'team.jpg')]`.
+- Learning — An empty `alt` has a tuple with an empty string as its value. A missing `alt` has no tuple named `'alt'`.
