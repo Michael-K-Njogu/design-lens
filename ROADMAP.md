@@ -43,7 +43,11 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [ ] Collect and link selected artefacts, such as the empty-check error and corrected report or the interactive prompts and saved results.
 - [ ] Draft the case study around the learning decisions and the reviewer workflow they made possible.
 
-## Automated page checks · Planned
+## Automated page checks · In progress
 
+- [x] Define the missing-`alt` rule and verify that Python can read a sample HTML file with a filled, empty, and missing `alt` attribute.
+- [x] Import the standard-library `HTMLParser` and verify that the HTML reading script still runs.
+- [x] Pass the sample HTML to the parser and verify that it identifies all three image tags.
+- [x] Inspect parsed image attributes and verify how empty and missing `alt` values differ.
 - [ ] Explore basic checks against page HTML, starting with a check such as detecting images with a missing `alt` attribute.
 - [ ] Define how the report will show automated results alongside checks that require human judgement.
