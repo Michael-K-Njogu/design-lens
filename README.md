@@ -37,7 +37,7 @@ See [ROADMAP.md](ROADMAP.md) for individual tasks and their progress.
 | Input and file handling | Complete for the current checklist format | Retry unrecognised answers, handle missing files, and exclude blank entries before calculating progress. |
 | Learning case study | In progress | Document decisions, debugging, and verified outputs in the learning log. Collect selected screenshots and before-and-after examples for the case study. |
 | Findings and evidence | Complete | Save reviewer notes with their check names and include locations and suggested follow-ups when provided. |
-| Automated page checks | In progress | A prototype warns when an image has no `alt` attribute in local HTML. Identifying the image in the warning is next. |
+| Automated page checks | In progress | A prototype flags images with no `alt` attribute in local HTML and includes their source in each warning when available. |
 
 ## Learning and case study
 
