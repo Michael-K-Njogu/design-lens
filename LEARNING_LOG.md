@@ -437,3 +437,23 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — In `handle_starttag`, print `attrs` only when `tag == 'img'`. Each entry in the list is a tuple containing an attribute name and its value.
 - Verified output — `divider.png` produced `[('src', 'divider.png'), ('alt', '')]`. `team.jpg` produced `[('src', 'team.jpg')]`.
 - Learning — An empty `alt` has a tuple with an empty string as its value. A missing `alt` has no tuple named `'alt'`.
+
+## Exercise 001.65 · Collect image attribute names
+
+- Goal — Build a list containing just the attribute names for each image.
+- Approach — Start a fresh `attribute_names` list for each image. Loop over `attrs` and use `attribute[0]` to retrieve the name from each tuple, then append it.
+- Verified output — `divider.png` produced `['src', 'alt']`, and `team.jpg` produced `['src']`.
+
+## Exercise 001.66 · Warn when an image is missing `alt`
+
+- Goal — Flag image tags without an `alt` attribute while allowing an attribute with an empty value.
+- Approach — Check `if 'alt' not in attribute_names:` after collecting the names for the current image. Checking the whole list avoids depending on the order or number of attributes.
+- Verified output — The three-image sample printed one warning. `team.jpg` was the only image without `alt`; the warning text did not yet include its filename.
+- Case-study artefact (pending) — Pair the three sample tags with the warning to show that a missing attribute triggers the rule and an empty attribute does not.
+
+## Exercise 001.67 · Identify the image in a missing-alt warning
+
+- Goal — Help a reviewer identify the image named by a warning, even when its `src` attribute is absent.
+- Approach — Start each image with `image_source = 'unknown source'`. When the attribute name is `'src'`, take its value from index `1` of the tuple. Insert the result into the warning with an f-string.
+- Verified output — The sample warning named `'team.jpg'`. A temporary bare `<img>` after it produced a separate warning for `'unknown source'`, confirming the previous source did not carry over.
+- Case-study artefact (pending) — Pair the sample tag for `team.jpg` with the warning that names it to show how the automated finding points to a specific image.
