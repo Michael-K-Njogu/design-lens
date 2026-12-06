@@ -49,5 +49,7 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Import the standard-library `HTMLParser` and verify that the HTML reading script still runs.
 - [x] Pass the sample HTML to the parser and verify that it identifies all three image tags.
 - [x] Inspect parsed image attributes and verify how empty and missing `alt` values differ.
-- [ ] Explore basic checks against page HTML, starting with a check such as detecting images with a missing `alt` attribute.
+- [x] Collect attribute names for each image so the missing-`alt` rule can check for the name.
+- [x] Detect a missing `alt` attribute and verify that the three-image sample produces exactly one warning.
+- [ ] Identify the image in each missing-`alt` warning so the reviewer can find it.
 - [ ] Define how the report will show automated results alongside checks that require human judgement.
