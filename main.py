@@ -30,6 +30,7 @@ else:
 
     completed_checks = [] 
     remaining_checks = []    
+    findings = []
 
     # Check if the file is empty; if not, build the report
     if check_count == 0:
@@ -45,14 +46,27 @@ else:
                 clean_answer = reviewer_answer.strip().lower()
             if clean_answer == 'yes':
                 completed_checks.append(check_name)  
+                finding_note = input(f'Describe your finding for {check_name}. (Press ENTER to skip the note):')
+                finding_note = finding_note.strip()
+                if finding_note != '':
+                    finding_location = input(f'Finding location (press ENTER to skip):')
+                    finding_location = finding_location.strip()
+                    finding_line = f'{check_name}: {finding_note}'
+                    if finding_location != '':
+                        finding_line = f'{finding_line} (Location: {finding_location})'
+                    finding_follow_up = input('Follow-up message (press ENTER to skip):')
+                    finding_follow_up = finding_follow_up.strip()
+                    if finding_follow_up != '':
+                        finding_line = f'{finding_line}\nFollow-up: {finding_follow_up}\n'
+                    findings.append(finding_line)
                 print(f'{check_name} completed')
             else:
                 remaining_checks.append(check_name)
                 print(f'{check_name} skipped')
-        
 
         completed_text = ', '.join(completed_checks)
         remaining_text = ', '.join(remaining_checks)
+        findings_text = '\n'.join(findings)
 
         completed_count = len(completed_checks)
         completion_percentage = completed_count / check_count * 100
@@ -65,6 +79,9 @@ else:
             remaining_summary = f'Remaining checks: {remaining_text}'
 
         report_summary = f'{progress_summary}\nCompleted checks: {completed_text}\n{remaining_summary}'
+
+        if findings_text != '':
+            report_summary = f'{report_summary}\n\nFindings:\n{findings_text}'
 
 with open('audit_progress.txt', mode='w') as audit_progress_file:
     audit_progress_file.write(report_summary)    
