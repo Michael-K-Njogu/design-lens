@@ -51,5 +51,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Inspect parsed image attributes and verify how empty and missing `alt` values differ.
 - [x] Collect attribute names for each image so the missing-`alt` rule can check for the name.
 - [x] Detect a missing `alt` attribute and verify that the three-image sample produces exactly one warning.
-- [ ] Identify the image in each missing-`alt` warning so the reviewer can find it.
+- [x] Identify the image source in each missing-`alt` warning and show `unknown source` when `src` is absent.
 - [ ] Define how the report will show automated results alongside checks that require human judgement.
