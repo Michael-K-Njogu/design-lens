@@ -52,4 +52,10 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Collect attribute names for each image so the missing-`alt` rule can check for the name.
 - [x] Detect a missing `alt` attribute and verify that the three-image sample produces exactly one warning.
 - [x] Identify the image source in each missing-`alt` warning and show `unknown source` when `src` is absent.
+- [x] Collect automated warnings in a list that can be used after parsing.
+- [x] Format collected warnings as text with one warning per line.
+- [x] Label automated output and show a clear message when no missing `alt` attributes are found.
+- [x] Return the formatted automated summary from a function and verify both warning outcomes.
+- [x] Wrap the HTML scan in a function that takes HTML text and returns the automated summary.
+- [x] Verify that importing the HTML inspection function skips the sample run and running the script directly still shows the sample warnings.
 - [ ] Define how the report will show automated results alongside checks that require human judgement.
