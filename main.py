@@ -1,4 +1,5 @@
 # Main entry point for the Design Lens application
+from inspect_html import inspect_html
 
 project_name = 'DesignLens' 
 greeting = f'Hello, {project_name}!'
