@@ -457,3 +457,50 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Start each image with `image_source = 'unknown source'`. When the attribute name is `'src'`, take its value from index `1` of the tuple. Insert the result into the warning with an f-string.
 - Verified output — The sample warning named `'team.jpg'`. A temporary bare `<img>` after it produced a separate warning for `'unknown source'`, confirming the previous source did not carry over.
 - Case-study artefact (pending) — Pair the sample tag for `team.jpg` with the warning that names it to show how the automated finding points to a specific image.
+
+## Exercise 001.68 · Collect parser warnings in a list
+
+- Goal — Keep automated warnings available after parsing so they can be included in a report.
+- Approach — Define `__init__()` to run the base parser setup with `super().__init__()` and create `self.warnings`. Append each warning inside `handle_starttag`.
+- Debugging — `_init_` used one underscore on each side, so it never ran automatically and `parser.warnings` raised `AttributeError`. Renaming it to `__init__` ran the intended setup.
+- Verified output — `parser.warnings` was `[]` before `.feed()`. After parsing it contained two warning strings, one for `team.jpg` and one for `unknown source`.
+
+## Exercise 001.69 · Unpack image attribute tuples
+
+- Goal — Make the attribute loop easier to read by naming the two parts of each pair.
+- Approach — Assign `attribute_name, attribute_value = attribute` inside the loop and use those names to collect attribute names and pick out the image source.
+- Verified output — The warning list still contained `The image 'team.jpg' is missing an alt attribute` and `The image 'unknown source' is missing an alt attribute`.
+
+## Exercise 001.70 · Format automated warnings as text
+
+- Goal — Prepare the collected warnings for a readable report section.
+- Approach — After parsing, join `parser.warnings` with `\n` and store the returned string in `warnings_text`.
+- Verified output — The warnings for `team.jpg` and `unknown source` appeared on separate lines.
+- Learning — When the warning list is empty, joining it returns `''`.
+
+## Exercise 001.71 · Label automated results
+
+- Goal — Make automated results easy to identify and show an explicit message when the missing-`alt` check finds no warnings.
+- Approach — Build `automated_summary` with an `Automated checks:` heading. Use `if warnings_text == '':` to choose between the no-warning message and the collected warnings.
+- Verified output — The heading appeared above the warnings for `team.jpg` and `unknown source`. With only the images that had `alt` attributes, the script displayed `No missing alt attribute found.` under the heading.
+- Case-study artefact (pending) — Pair the two terminal outputs to show how the automated check communicates both outcomes.
+
+## Exercise 001.72 · Return the automated summary from a function
+
+- Goal — Make the automated summary available as a string the audit report can use later.
+- Approach — Pass `warnings_text` to `build_automated_summary()`. Both branches assign `automated_summary`, and one `return` after the branches hands the string back to the caller. The caller stores it in `summary` and displays it with `print(summary)`.
+- Verified output — The warning run displayed the heading and warnings for `team.jpg` and `unknown source`. The no-warning run displayed `Automated checks:` followed by `No missing alt attribute found.`
+
+## Exercise 001.73 · Return the HTML scan result
+
+- Goal — Give the caller a summary string it can print or use in an audit report.
+- Approach — Pass the HTML string into `inspect_html(html_text)`. The function creates a parser, feeds it the HTML, joins the warnings, and returns the result of `build_automated_summary()`.
+- Debugging — Accessing `parser` outside the function raised `NameError`. Moving the warning join and summary call inside the function kept them where the parser was available. Adding `print(summary)` after the call displayed the returned text.
+- Verified output — `Automated checks:` appeared above the warnings for `team.jpg` and `unknown source`.
+
+## Exercise 001.74 · Keep the sample run behind a main guard
+
+- Goal — Let another script import the HTML inspection function without launching the sample run.
+- Approach — Put the sample file read, function call, and print inside `if __name__ == '__main__':`.
+- Verified output — The import produced no terminal output. Running the script directly displayed the warnings for `team.jpg` and `unknown source`.
+- Observation — Importing the module created `__pycache__/inspect_html.cpython-314.pyc`.
