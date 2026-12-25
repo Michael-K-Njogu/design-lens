@@ -11,11 +11,13 @@ class TagPrinter(HTMLParser):
     def __init__(self):
         super().__init__()
         self.warnings = []
+        self.image_count = 0
 
     def handle_starttag(self,tag,attrs):
         if tag == 'img':
 
             attribute_names = []
+            self.image_count += 1
             image_source = 'unknown source'
 
             for attribute in attrs:
@@ -32,9 +34,13 @@ class TagPrinter(HTMLParser):
 def inspect_html(html_text):
     parser = TagPrinter()
     parser.feed(html_text)
+    image_count_line = f'Images scanned: {parser.image_count}'
+    warning_count = len(parser.warnings)
+    count_line = f'Warnings found: {warning_count}'
 
     warnings_text = '\n'.join(parser.warnings)
     summary = build_automated_summary(warnings_text)
+    summary = f'{image_count_line}\n{count_line}\n\n{summary}'
     return summary
 
 if __name__ == '__main__':
