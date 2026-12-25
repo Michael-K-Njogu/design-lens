@@ -67,3 +67,8 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Count image tags during parsing and verify the count with four images and with no images.
 - [x] Include the image count in the saved report and verify it alongside the warning count.
 - [x] Show a clear no-images message and verify the message for images with zero missing-`alt` warnings.
+- [x] Use `unknown source` in missing-`alt` warnings when the `src` value is an empty string.
+- [x] Verify how the report handles missing-`alt` warnings for repeated image sources.
+- [x] Include HTML line numbers in missing-`alt` warnings and verify that repeated sources can be distinguished.
+- [x] Include columns in missing-`alt` warnings and verify that two tags on the same line can be distinguished.
+- [x] Track whether the parser sees a `<title>` tag and verify the flag with the tag present and absent.
