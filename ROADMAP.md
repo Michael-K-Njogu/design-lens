@@ -79,3 +79,6 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Collect title text and verify that surrounding page text is excluded and title whitespace is preserved.
 - [x] Detect a title whose text is empty or contains only whitespace.
 - [x] Show the trimmed page title in the report when it contains text.
+- [x] Verify how the report handles two title tags.
+- [x] Count title tags and verify that two trigger a duplicate-title warning and one does not.
+- [ ] Keep text from separate title tags from merging in the report.
