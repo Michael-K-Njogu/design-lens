@@ -555,3 +555,10 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Show how many image tags the automated scan inspected alongside the warning count.
 - Approach — Format `parser.image_count` as `image_count_line` after `.feed()`, then include it above `count_line` in the returned summary.
 - Verified output — The sample report showed `Images scanned: 4` and `Warnings found: 2`. The paragraph-only file showed `Images scanned: 0` and `Warnings found: 0`.
+
+## Exercise 001.83 · Explain the zero-image result
+
+- Goal — Tell readers when the HTML scan found no images to inspect.
+- Approach — Check `parser.image_count == 0` to choose the no-images message. Use `build_automated_summary(warnings_text)` for pages with images and add both counts after the conditional.
+- Verified output — The paragraph-only file showed `No images found in the HTML file.` The sample with three images and zero warnings showed `No missing alt attribute found.`
+- Case-study artefact (pending) — Pair the two reports to show why a warning count of zero needs the image count and a clear status message.
