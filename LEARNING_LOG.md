@@ -626,3 +626,16 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Capture the text between `<title>` and `</title>` for the blank-title check.
 - Approach — Set `inside_title` when the opening tag appears and clear it on the closing tag. In `handle_data()`, append text to `title_text` while `inside_title` is true.
 - Verified output — The paragraph text `Welcome` stayed out of the collected title. A title containing three spaces printed as `'   '` with `repr()`.
+
+## Exercise 001.94 · Warn when the title text is blank
+
+- Goal — Give reviewers a specific warning for a blank title and a separate warning for a missing title tag.
+- Approach — Trim `parser.title_text` with `.strip()`. Keep the missing-title `if` first, then use `elif clean_title == '':` to append a blank-title warning when the tag exists.
+- Verified output — Both runs showed one image scanned and one warning. The spaces-only title showed `The HTML title is blank`. Removing the title tag showed `The HTML file is missing a title tag.`
+- Case-study artefact (pending) — Pair the spaces-only input with its original zero-warning report and the corrected blank-title warning.
+
+## Exercise 001.95 · Show the page title in the report
+
+- Goal — Let reviewers see the title text that DesignLens collected.
+- Approach — Use `if clean_title != '':` to place a labelled title line above the scan counts when the trimmed text contains characters.
+- Verified output — A padded title displayed as `Page title: About our team`. A spaces-only title omitted the title line and retained the blank-title warning.
