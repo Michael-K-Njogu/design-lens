@@ -49,9 +49,11 @@ class TagPrinter(HTMLParser):
 def inspect_html(html_text):
     parser = TagPrinter()
     parser.feed(html_text)
-    print(repr(parser.title_text))
+    clean_title = parser.title_text.strip()
     if parser.title_found == False:
         parser.warnings.append('The HTML file is missing a title tag.')
+    elif clean_title == '':
+        parser.warnings.append('The HTML title is blank')
     image_count_line = f'Images scanned: {parser.image_count}'
     warning_count = len(parser.warnings)
     count_line = f'Warnings found: {warning_count}'
@@ -64,6 +66,11 @@ def inspect_html(html_text):
         summary = build_automated_summary(warnings_text)
 
     summary = f'{image_count_line}\n{count_line}\n\n{summary}'
+
+    if clean_title != '':
+        title_line = f'Page title: {clean_title}'    
+        summary = f'{title_line}\n{summary}'
+
     return summary
 
 if __name__ == '__main__':
