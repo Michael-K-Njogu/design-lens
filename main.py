@@ -7,6 +7,27 @@ greeting = f'Hello, {project_name}!'
 # Display the greeting using an f-string
 print(f'Hello, {project_name}!')
 
+html_path = input("Input the path to a HTML file or press 'ENTER' to use sample_page.html: ")
+
+html_path.strip()
+
+if html_path == '':
+    html_path = 'sample_page.html'
+
+if __name__ == '__main__':
+    try:
+        with open(html_path, mode='r') as page_file:
+            html_text = page_file.read()
+
+    except FileNotFoundError:
+        automated_summary = f'Automated checks:\nCould not find {html_path}. Automated scan skipped.'
+
+    else:
+        selected_file = f'HTML file: {html_path}'
+        automated_summary = f'{selected_file}\n{inspect_html(html_text)}'
+    
+    print(automated_summary)
+
 # Open audit_checks.txt in read more ('r')
 try:
     with open('audit_checks.txt', mode='r') as checklist_file:
@@ -83,6 +104,8 @@ else:
 
         if findings_text != '':
             report_summary = f'{report_summary}\n\nFindings:\n{findings_text}'
+
+        report_summary = f'{report_summary}\n\n{automated_summary}'
 
 with open('audit_progress.txt', mode='w') as audit_progress_file:
     audit_progress_file.write(report_summary)    
