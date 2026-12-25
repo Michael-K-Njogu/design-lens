@@ -639,3 +639,17 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Let reviewers see the title text that DesignLens collected.
 - Approach — Use `if clean_title != '':` to place a labelled title line above the scan counts when the trimmed text contains characters.
 - Verified output — A padded title displayed as `Page title: About our team`. A spaces-only title omitted the title line and retained the blank-title warning.
+
+## Exercise 001.96 · Test duplicate title tags
+
+- Goal — Check how the report handles a file with more than one `<title>` tag.
+- Approach — Scan a file containing `<title>About us</title>` and `<title>Contact</title>`.
+- Verified output — The report displayed `Page title: About usContact` and omitted a duplicate-title warning. Both titles contributed text to the same string.
+- Case-study artefact (pending) — Capture the two title tags and the combined report line as a baseline for handling duplicate titles.
+
+## Exercise 001.97 · Count and report duplicate title tags
+
+- Goal — Warn when the parser finds more than one `<title>` tag.
+- Approach — Initialise `self.title_count` to `0` and increment it for each opening title tag. After parsing, append the duplicate-title warning when the count exceeds one.
+- Verified output — Two title tags produced `Warnings found: 1` and `The HTML file contains multiple title tags`. One title produced `Page title: About us` and `Warnings found: 0`.
+- Next step — Keep text from separate title tags from merging in the report.
