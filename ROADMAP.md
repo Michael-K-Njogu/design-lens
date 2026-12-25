@@ -72,3 +72,9 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Include HTML line numbers in missing-`alt` warnings and verify that repeated sources can be distinguished.
 - [x] Include columns in missing-`alt` warnings and verify that two tags on the same line can be distinguished.
 - [x] Track whether the parser sees a `<title>` tag and verify the flag with the tag present and absent.
+- [x] Save a missing-title warning and verify that it appears with or without images on the page.
+- [x] Verify the general zero-warning message on a page with a title and an image carrying `alt`.
+- [x] Verify that a single scan reports and counts both missing-`alt` and missing-title warnings.
+- [x] Verify that the title presence check accepts a spaces-only title.
+- [x] Collect title text and verify that surrounding page text is excluded and title whitespace is preserved.
+- [ ] Detect a title whose text is empty or contains only whitespace.
