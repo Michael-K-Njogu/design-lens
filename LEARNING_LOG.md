@@ -530,3 +530,28 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Explain why the automated scan was skipped and let the reviewer finish the manual checklist.
 - Approach — Catch `FileNotFoundError` from `open()` and assign a message naming the selected file to `automated_summary`. Run the scan in `else` after a successful read.
 - Verified output — Entering `missing_page.html` displayed the skipped-scan message and continued to the checklist prompts. The saved report included `Could not find missing_page.html. Automated scan skipped.` alongside the manual results.
+
+## Exercise 001.79 · Name the scanned HTML file in the report
+
+- Goal — Help readers identify which local HTML file produced the automated results.
+- Approach — Build `selected_file` from `html_path`. Use an f-string to put that label above the summary returned by `inspect_html(html_text)`.
+- Verified output — The saved report showed `HTML file: custom_test.html`, followed by `Automated checks:` and `The image 'banner.jpg' is missing an alt attribute`.
+- Case-study artefact (pending) — Capture those three lines together to show how the report connects a warning to its source file.
+
+## Exercise 001.80 · Count automated warnings
+
+- Goal — Show how many automated warnings a reviewer should expect in the report.
+- Approach — Count `parser.warnings` with `len()` after `.feed()`. Use an f-string to put the count above the automated results before returning the summary.
+- Verified output — The saved report showed `Warnings found: 1` with the warning for `banner.jpg`. With all image tags carrying an `alt` attribute, it showed `Warnings found: 0` and `No missing alt attribute found.`
+
+## Exercise 001.81 · Count the images scanned
+
+- Goal — Count the images inspected so a report can distinguish a page with no images from a page with images and no warnings.
+- Approach — Initialise `self.image_count` to `0` in `__init__()` and increment it inside `if tag == 'img':`. Print the count after `.feed()` to verify it.
+- Verified output — The sample printed `4`, including the bare `<img>` tag. HTML containing only a paragraph printed `0`.
+
+## Exercise 001.82 · Save the image count in the audit report
+
+- Goal — Show how many image tags the automated scan inspected alongside the warning count.
+- Approach — Format `parser.image_count` as `image_count_line` after `.feed()`, then include it above `count_line` in the returned summary.
+- Verified output — The sample report showed `Images scanned: 4` and `Warnings found: 2`. The paragraph-only file showed `Images scanned: 0` and `Warnings found: 0`.
