@@ -524,3 +524,9 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Let reviewers scan their own HTML file and keep the sample available for a quick test.
 - Approach — Trim the entered path and use `sample_page.html` when the result is empty. Pass the selected path to `open()`.
 - Verified output — Pressing Enter produced the sample warnings for `team.jpg` and `unknown source`. Entering `custom_test.html` saved the missing-`alt` warning for `banner.jpg`.
+
+## Exercise 001.78 · Continue the manual review when HTML is missing
+
+- Goal — Explain why the automated scan was skipped and let the reviewer finish the manual checklist.
+- Approach — Catch `FileNotFoundError` from `open()` and assign a message naming the selected file to `automated_summary`. Run the scan in `else` after a successful read.
+- Verified output — Entering `missing_page.html` displayed the skipped-scan message and continued to the checklist prompts. The saved report included `Could not find missing_page.html. Automated scan skipped.` alongside the manual results.
