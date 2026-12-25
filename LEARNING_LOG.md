@@ -562,3 +562,35 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Check `parser.image_count == 0` to choose the no-images message. Use `build_automated_summary(warnings_text)` for pages with images and add both counts after the conditional.
 - Verified output — The paragraph-only file showed `No images found in the HTML file.` The sample with three images and zero warnings showed `No missing alt attribute found.`
 - Case-study artefact (pending) — Pair the two reports to show why a warning count of zero needs the image count and a clear status message.
+
+## Exercise 001.84 · Keep the fallback for an empty image source
+
+- Goal — Give missing-`alt` warnings a readable source label when `src` is empty.
+- Approach — Use `and` to check that the attribute name is `'src'` and its value differs from `''` before replacing `'unknown source'`.
+- Verified output — The report contained missing-`alt` warnings for `banner.jpg` and `unknown source`.
+
+## Exercise 001.85 · Test repeated image sources
+
+- Goal — Check whether reviewers can locate individual warnings when two image tags share a source.
+- Approach — Scan `duplicate_images.html` with two `<img src="banner.jpg">` tags on separate lines.
+- Verified output — The report showed `Images scanned: 2` and `Warnings found: 2`. Both warnings named `banner.jpg` and had identical text.
+- Case-study artefact (pending) — Capture the two tags and their identical warnings as the before example for adding line numbers.
+
+## Exercise 001.86 · Add line numbers to missing-alt warnings
+
+- Goal — Help reviewers locate individual image tags that share a source.
+- Approach — Unpack `self.getpos()` into `line_number` and `offset`. Include `line_number` in the warning. The offset is zero when a tag starts at the beginning of its line.
+- Verified output — The two warnings for `banner.jpg` reported lines 12 and 13.
+- Case-study artefact (pending) — Pair the identical warnings from Exercise 001.85 with the line-numbered warnings to show how the reviewer can locate each tag.
+
+## Exercise 001.87 · Add columns to missing-alt warnings
+
+- Goal — Help reviewers locate individual image tags that share a source and a line.
+- Approach — Use `column_number = offset + 1` to convert the parser’s zero-based offset to a column that starts at one. Include the column alongside the line in the warning.
+- Verified output — Two `banner.jpg` tags on line 12 produced separate warnings at columns 5 and 27.
+
+## Exercise 001.88 · Track whether the HTML contains a title tag
+
+- Goal — Detect whether a `<title>` tag is present before adding a missing-title warning.
+- Approach — Set `self.title_found = False` when creating the parser. In `handle_starttag()`, set it to `True` when `tag == 'title'`. Test for titles at the same indentation as the image check.
+- Verified output — The parser printed `True` with the title tag present and `False` with it absent.
