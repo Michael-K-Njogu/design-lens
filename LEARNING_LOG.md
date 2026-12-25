@@ -594,3 +594,35 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Detect whether a `<title>` tag is present before adding a missing-title warning.
 - Approach — Set `self.title_found = False` when creating the parser. In `handle_starttag()`, set it to `True` when `tag == 'title'`. Test for titles at the same indentation as the image check.
 - Verified output — The parser printed `True` with the title tag present and `False` with it absent.
+
+## Exercise 001.89 · Report a missing title tag
+
+- Goal — Report a missing `<title>` tag whether or not the page contains images.
+- Approach — After parsing, append a warning when `parser.title_found` is `False`, before counting or joining warnings. Show the no-images message only when both the image and warning counts are zero.
+- Verified output — A page with two images carrying `alt` attributes and no title produced one warning. A paragraph-only file showed `Images scanned: 0`, `Warnings found: 1`, and `The HTML file is missing a title tag.`
+
+## Exercise 001.90 · Update the zero-warning message
+
+- Goal — Make the zero-warning message apply to both the title and image checks.
+- Approach — Update the empty `warnings_text` branch in `build_automated_summary()` to display `No automated warnings found on this page.`
+- Verification — The first test reached the no-images branch. A second test with a title and one image carrying `alt` showed `Images scanned: 1`, `Warnings found: 0`, and the updated message.
+
+## Exercise 001.91 · Verify both automated rules together
+
+- Goal — Confirm that a single scan records and counts both warning types.
+- Approach — Scan a local file containing only `<img src="banner.jpg">` at the start of line 1.
+- Verified output — The report showed `Images scanned: 1` and `Warnings found: 2`. The missing-`alt` warning at line 1, column 1 appeared before the missing-title warning.
+- Case-study artefact (pending) — Capture the single-tag file beside the saved report to show both rules running in one scan.
+
+## Exercise 001.92 · Test a spaces-only title
+
+- Goal — Check whether the current title rule detects a title that contains only spaces.
+- Approach — Scan a local file with `<title>   </title>` and one image with an `alt` attribute.
+- Verified output — The report showed `Warnings found: 0` and `No automated warnings found on this page.` The opening tag sets `title_found` to `True`, so the presence check passes.
+- Case-study artefact (pending) — Capture the spaces-only title and the zero-warning report as a baseline for checking title text.
+
+## Exercise 001.93 · Collect title text
+
+- Goal — Capture the text between `<title>` and `</title>` for the blank-title check.
+- Approach — Set `inside_title` when the opening tag appears and clear it on the closing tag. In `handle_data()`, append text to `title_text` while `inside_title` is true.
+- Verified output — The paragraph text `Welcome` stayed out of the collected title. A title containing three spaces printed as `'   '` with `repr()`.
