@@ -39,7 +39,12 @@ def inspect_html(html_text):
     count_line = f'Warnings found: {warning_count}'
 
     warnings_text = '\n'.join(parser.warnings)
-    summary = build_automated_summary(warnings_text)
+
+    if parser.image_count == 0:
+        summary = 'Automated checks:\nNo images found in the HTML file.'
+    else:
+        summary = build_automated_summary(warnings_text)
+
     summary = f'{image_count_line}\n{count_line}\n\n{summary}'
     return summary
 
