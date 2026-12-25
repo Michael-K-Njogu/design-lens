@@ -62,3 +62,7 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Save automated results alongside the manual review and verify that the automated section appears once with or without manual notes.
 - [x] Let reviewers select a local HTML file and verify that a blank path uses the sample.
 - [x] Let reviewers finish the manual checklist when the selected HTML file is missing and record why the scan was skipped.
+- [x] Name the successfully scanned HTML file above its automated results in the saved report.
+- [x] Show the automated warning count and verify the saved report with one warning and with zero warnings.
+- [x] Count image tags during parsing and verify the count with four images and with no images.
+- [x] Include the image count in the saved report and verify it alongside the warning count.
