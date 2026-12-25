@@ -77,4 +77,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Verify that a single scan reports and counts both missing-`alt` and missing-title warnings.
 - [x] Verify that the title presence check accepts a spaces-only title.
 - [x] Collect title text and verify that surrounding page text is excluded and title whitespace is preserved.
-- [ ] Detect a title whose text is empty or contains only whitespace.
+- [x] Detect a title whose text is empty or contains only whitespace.
+- [x] Show the trimmed page title in the report when it contains text.
