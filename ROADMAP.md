@@ -66,3 +66,4 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Show the automated warning count and verify the saved report with one warning and with zero warnings.
 - [x] Count image tags during parsing and verify the count with four images and with no images.
 - [x] Include the image count in the saved report and verify it alongside the warning count.
+- [x] Show a clear no-images message and verify the message for images with zero missing-`alt` warnings.
