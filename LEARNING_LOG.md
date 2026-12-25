@@ -504,3 +504,23 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Put the sample file read, function call, and print inside `if __name__ == '__main__':`.
 - Verified output — The import produced no terminal output. Running the script directly displayed the warnings for `team.jpg` and `unknown source`.
 - Observation — Importing the module created `__pycache__/inspect_html.cpython-314.pyc`.
+
+## Exercise 001.75 · Call the HTML inspection from the main script
+
+- Goal — Verify that `main.py` can reuse the HTML inspection function before including its output in the saved report.
+- Approach — Import `inspect_html`, read `sample_page.html`, and pass the HTML string to the function. Store the returned string in `automated_summary` and print it before the manual prompts.
+- Verified output — `Automated checks:` appeared above the missing-`alt` warnings for `team.jpg` and `unknown source`.
+
+## Exercise 001.76 · Save automated results alongside manual findings
+
+- Goal — Include the missing-`alt` results in `audit_progress.txt` whether or not the reviewer enters a finding note.
+- Debugging — Adding the automated summary inside the optional findings block omitted it when notes were skipped. Keeping that assignment and also adding the summary after the block duplicated it when a note was present.
+- Approach — Keep the manual findings assignment inside its `if` block and append `automated_summary` once after that block, before writing the file.
+- Verified output — The no-note run saved both warnings. The final run with a manual note, location, and follow-up showed one `Automated checks:` heading below `Findings:`, with warnings for `team.jpg` and `unknown source`.
+- Case-study artefact (pending) — Capture the final saved report to show a reviewer’s observation and follow-up alongside the two automated warnings.
+
+## Exercise 001.77 · Choose a local HTML file
+
+- Goal — Let reviewers scan their own HTML file and keep the sample available for a quick test.
+- Approach — Trim the entered path and use `sample_page.html` when the result is empty. Pass the selected path to `open()`.
+- Verified output — Pressing Enter produced the sample warnings for `team.jpg` and `unknown source`. Entering `custom_test.html` saved the missing-`alt` warning for `banner.jpg`.
