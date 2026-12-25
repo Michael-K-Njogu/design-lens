@@ -58,4 +58,7 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Return the formatted automated summary from a function and verify both warning outcomes.
 - [x] Wrap the HTML scan in a function that takes HTML text and returns the automated summary.
 - [x] Verify that importing the HTML inspection function skips the sample run and running the script directly still shows the sample warnings.
-- [ ] Define how the report will show automated results alongside checks that require human judgement.
+- [x] Call the HTML inspection from the main script and verify the warning output before the manual checklist prompts.
+- [x] Save automated results alongside the manual review and verify that the automated section appears once with or without manual notes.
+- [x] Let reviewers select a local HTML file and verify that a blank path uses the sample.
+- [x] Let reviewers finish the manual checklist when the selected HTML file is missing and record why the scan was skipped.
