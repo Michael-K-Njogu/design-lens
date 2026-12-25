@@ -2,7 +2,7 @@ from html.parser import HTMLParser
 
 def build_automated_summary(warnings_text):
     if warnings_text == '':
-        automated_summary = 'Automated checks:\nNo missing alt attribute found.'
+        automated_summary = 'Automated checks:\nNo automated warnings found on this page.'
     else:
         automated_summary = f'Automated checks:\n{warnings_text}'   
     return automated_summary 
@@ -12,8 +12,15 @@ class TagPrinter(HTMLParser):
         super().__init__()
         self.warnings = []
         self.image_count = 0
+        self.title_found = False
+        self.inside_title = False
+        self.title_text = ''
 
     def handle_starttag(self,tag,attrs):
+        if tag == 'title':
+            self.title_found = True
+            self.inside_title = True
+
         if tag == 'img':
 
             attribute_names = []
@@ -23,24 +30,35 @@ class TagPrinter(HTMLParser):
             for attribute in attrs:
                 atttribute_name, attribute_value = attribute
                 attribute_names.append(atttribute_name)
-                if atttribute_name == 'src':
+                if atttribute_name == 'src' and attribute_value != '':
                     image_source = attribute_value
 
-            print(attribute_names)
-
             if 'alt' not in attribute_names:
-                self.warnings.append(f'The image \'{image_source}\' is missing an alt attribute')
+                line_number, offset = self.getpos()
+                column_number = offset + 1
+                self.warnings.append(f'The image \'{image_source}\' is missing an alt attribute (line {line_number}, column {column_number})')
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.inside_title = False
+
+    def handle_data(self, data):
+        if self.inside_title:
+            self.title_text += data
 
 def inspect_html(html_text):
     parser = TagPrinter()
     parser.feed(html_text)
+    print(repr(parser.title_text))
+    if parser.title_found == False:
+        parser.warnings.append('The HTML file is missing a title tag.')
     image_count_line = f'Images scanned: {parser.image_count}'
     warning_count = len(parser.warnings)
     count_line = f'Warnings found: {warning_count}'
 
     warnings_text = '\n'.join(parser.warnings)
 
-    if parser.image_count == 0:
+    if parser.image_count == 0 and warning_count == 0:
         summary = 'Automated checks:\nNo images found in the HTML file.'
     else:
         summary = build_automated_summary(warnings_text)
