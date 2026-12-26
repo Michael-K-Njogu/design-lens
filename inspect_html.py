@@ -29,7 +29,7 @@ class TagPrinter(HTMLParser):
                 for attribute in attrs:
                     attribute_name, attribute_value = attribute
 
-                    if attribute_name == 'content' and attribute_value != '':
+                    if attribute_name == 'content' and attribute_value is not None:
                         self.description_text = attribute_value
 
 
@@ -48,7 +48,7 @@ class TagPrinter(HTMLParser):
             for attribute in attrs:
                 attribute_name, attribute_value = attribute
                 attribute_names.append(attribute_name)
-                if attribute_name == 'src' and attribute_value != '':
+                if attribute_name == 'src' and attribute_value != '' and attribute_value is not None:
                     image_source = attribute_value
 
             if 'alt' not in attribute_names:
@@ -68,7 +68,6 @@ def inspect_html(html_text):
 
     parser = TagPrinter()
     parser.feed(html_text)
-    print(parser.description_count)
 
     # Check if the title tag is present and has content
     clean_title = parser.title_text.strip()
