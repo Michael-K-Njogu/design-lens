@@ -17,6 +17,9 @@ class TagPrinter(HTMLParser):
         self.title_count = 0
         self.description_text = ''
         self.description_count = 0
+        self.lang_found = False
+        self.lang_value = ''
+        self.html_tag_found = False
 
     def handle_starttag(self,tag,attrs):
 
@@ -61,6 +64,16 @@ class TagPrinter(HTMLParser):
                 column_number = offset + 1
                 self.warnings.append(f'The image \'{image_source}\' is missing an alt attribute (line {line_number}, column {column_number})')
 
+        if tag == 'html':
+            self.html_tag_found = True
+            for attribute_name, attribute_value in attrs:
+
+                if attribute_name == 'lang':
+                    self.lang_found = True
+
+                    if attribute_value is not None:
+                        self.lang_value = attribute_value
+
     def handle_endtag(self, tag):
         if tag == 'title':
             self.inside_title = False
@@ -74,7 +87,17 @@ def inspect_html(html_text):
     parser = TagPrinter()
     parser.feed(html_text)
 
-    # Check if the title tag is present and has content
+    # Check if the <html> tag has a lang attribute
+    clean_lang = parser.lang_value.strip()    
+
+    if parser.html_tag_found == False:
+        parser.warnings.append('No opening <html> tag found')
+    elif parser.lang_found == False:
+        parser.warnings.append('The HTML tag is missing a lang attribute')
+    elif clean_lang == '':
+        parser.warnings.append('The lang attribute value is empty')
+
+    # Check if the <title> tag is present and has content
     clean_title = parser.title_text.strip()
     if parser.title_count == 0:
         parser.warnings.append('The HTML file is missing a title tag.')
@@ -109,6 +132,10 @@ def inspect_html(html_text):
         summary = build_automated_summary(warnings_text)
 
     summary = f'{image_count_line}\n{count_line}\n\n{summary}'
+
+    if clean_lang != '':
+        language_line = f'Page language: {clean_lang}'
+        summary = f'{language_line}\n{summary}'
 
     if clean_description != '':
         description_line = f'Meta description: {clean_description}'
