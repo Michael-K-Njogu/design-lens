@@ -106,3 +106,7 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Distinguish a missing opening `<html>` tag from a present tag with a missing `lang` attribute.
 - [x] Count opening `<h1>` tags and verify that `<h2>` tags leave the count unchanged.
 - [x] Report when the HTML contains no `<h1>` tag and verify the warning by changing the only `<h1>` to `<h2>`.
+- [x] Collect `<h1>` text and verify that the following paragraph is excluded.
+- [x] Detect a blank `<h1>` on a page with a single top-level heading and verify that adding heading text clears the warning.
+- [x] Store each completed `<h1>` in its own list entry and verify that spaces are preserved.
+- [x] Check each collected `<h1>` for blank text and verify the warning counts for one and two blank headings.
