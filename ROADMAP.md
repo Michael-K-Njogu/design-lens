@@ -94,3 +94,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Warn when the HTML contains multiple meta description tags and verify that one tag clears the warning.
 - [x] Display the first meta description and retain the duplicate-description warning.
 - [x] Use the description count for the missing-tag check and verify distinct warnings for blank content and a missing tag.
+- [x] Handle a valueless `content` attribute and verify that it produces the blank-description warning.
+- [x] Use `unknown source` for a valueless `src` and verify that empty and populated values still display as expected.
