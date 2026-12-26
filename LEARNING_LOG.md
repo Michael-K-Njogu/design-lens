@@ -691,3 +691,16 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — After parsing, append a warning when `parser.description_found == False`, before counting the warnings.
 - Verified output — With only the charset meta tag, the report showed `Warnings found: 1` and `The HTML file is missing a meta description tag`. Adding the description tag reduced the count to zero and displayed `No automated warnings found on this page.`
 - Case-study artefact (pending) — Pair the two reports to show how adding the description tag changes the scan result.
+
+## Exercise 001.104 · Capture meta description text
+
+- Goal — Store the description text so a later check can detect blank content.
+- Approach — Initialise `self.description_text` to `''`. Inside the matching meta description block, unpack each attribute pair and store the value whose name is `'content'`.
+- Verified output — `repr(parser.description_text)` displayed `'Meet the DesignLens team.'` for the sample description and `'  '` for the whitespace-only test. The spaces were preserved in the stored string.
+
+## Exercise 001.105 · Warn when a meta description is blank
+
+- Goal — Give reviewers distinct messages for a missing meta description tag and a tag with blank content.
+- Approach — Trim `parser.description_text` with `.strip()`. Keep the missing-tag check first and use `elif clean_description == '':` to detect blank content before counting warnings.
+- Verified output — A spaces-only description produced `Warnings found: 1` and `The HTML meta description is blank`. Removing the tag also produced one warning, `The HTML file is missing a meta description tag`.
+- Case-study artefact (pending) — Pair the two HTML inputs with their report messages to show how the reviewer can tell whether to add a tag or fill in its content.
