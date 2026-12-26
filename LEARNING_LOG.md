@@ -653,3 +653,41 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Initialise `self.title_count` to `0` and increment it for each opening title tag. After parsing, append the duplicate-title warning when the count exceeds one.
 - Verified output — Two title tags produced `Warnings found: 1` and `The HTML file contains multiple title tags`. One title produced `Page title: About us` and `Warnings found: 0`.
 - Next step — Keep text from separate title tags from merging in the report.
+
+## Exercise 001.98 · Collect text from the first title only
+
+- Goal — Keep the displayed title readable while still reporting duplicate title tags.
+- Approach — Count every opening `<title>` tag, but enable title text collection only when the count reaches `1`.
+- Verified output — The two-title file showed `Page title: About us`, `Warnings found: 1`, and `The HTML file contains multiple title tags`.
+- Case-study artefact (pending) — Pair the earlier `About usContact` output with the corrected title and duplicate warning.
+
+## Exercise 001.99 · Use the title count to detect a missing title
+
+- Goal — Use one count to detect missing and duplicate title tags.
+- Approach — Check `parser.title_count == 0` for a missing title. Keep the blank-title `elif` for cases where a tag exists but its trimmed text is empty. Remove the unused `title_found` flag after verifying both cases.
+- Verified output — `<title></title>` produced the blank-title warning. Removing the tag produced `The HTML file is missing a title tag.` The missing-title warning still appeared after removing the flag.
+
+## Exercise 001.100 · Test a blank first title and a valid second title
+
+- Goal — Verify that a later title does not hide a blank first title or prevent the duplicate-title warning.
+- Approach — Scan HTML with a spaces-only first title and `Contact` as the second title.
+- Verified output — The report showed `Warnings found: 2`, followed by the blank-title warning and the multiple-title warning.
+
+## Exercise 001.101 · Identify the meta description tag
+
+- Goal — Recognise the description among the page's `<meta>` tags.
+- Approach — Check that `tag == 'meta'` and that the tuple `('name', 'description')` is in `attrs`.
+- Verified output — With a charset tag and a description tag, the terminal printed `Meta description tag found.` once.
+
+## Exercise 001.102 · Track whether a meta description was found
+
+- Goal — Keep the result of the meta description check available after the scan.
+- Approach — Initialise `self.description_found` to `False` and set it to `True` when the parser finds the description tag.
+- Verified output — Printing the flag after `.feed()` showed `True` with both meta tags and `False` with just the charset tag.
+
+## Exercise 001.103 · Warn when a meta description is missing
+
+- Goal — Tell reviewers when the scanned HTML has no meta description tag.
+- Approach — After parsing, append a warning when `parser.description_found == False`, before counting the warnings.
+- Verified output — With only the charset meta tag, the report showed `Warnings found: 1` and `The HTML file is missing a meta description tag`. Adding the description tag reduced the count to zero and displayed `No automated warnings found on this page.`
+- Case-study artefact (pending) — Pair the two reports to show how adding the description tag changes the scan result.
