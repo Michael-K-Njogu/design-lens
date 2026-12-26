@@ -749,3 +749,16 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Keep image warnings readable when `src` appears without a value.
 - Approach — Assign `image_source` only when the attribute name is `'src'` and its value differs from both `''` and `None`. Otherwise, keep the initial `unknown source` label.
 - Verified output — `<img src>`, `<img src="">`, and `<img src="banner.jpg">` produced source labels `unknown source`, `unknown source`, and `banner.jpg`, in that order.
+
+## Exercise 001.113 · Handle a whitespace-only image source
+
+- Goal — Show `unknown source` when `src` contains only whitespace.
+- Approach — Check `attribute_value is not None` before calling `.strip()`. Use the trimmed value to test for text and keep the original value for the warning when it contains text.
+- Verified output — The refreshed report labelled the bare `src` on line 14 and the whitespace-only `src` on line 15 as `unknown source`. It named `banner.jpg` on line 16.
+
+## Exercise 001.114 · Recognize mixed-case meta description names
+
+- Goal — Recognize `name="Description"` as a meta description and preserve the original `content` text.
+- Approach — For each meta tag, check its attributes and set `is_description` when the lowercase `name` value matches `description`. After that loop, count a matching tag once and read the first description's content.
+- Debugging — Checking the flag before scanning the attributes skipped the block because the flag still held `False`. Moving the flag check after the loop made the count and content capture reachable.
+- Verified output — The saved report showed `Meta description: Meet the team` and only the three image warnings. A direct parser check counted zero descriptions for a charset-only tag and one for a charset tag followed by a mixed-case description tag.
