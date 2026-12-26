@@ -22,6 +22,9 @@ class TagPrinter(HTMLParser):
         self.html_tag_found = False
         self.h1_count = 0
         self.h1_found = False
+        self.inside_h1 = False
+        self.h1_text = ''
+        self.h1_headings = []
 
     def handle_starttag(self,tag,attrs):
 
@@ -60,6 +63,8 @@ class TagPrinter(HTMLParser):
                 self.inside_title = True
 
         if tag == 'h1':
+            self.h1_text = ''
+            self.inside_h1 = True
             self.h1_count += 1
 
         if tag == 'img':
@@ -83,15 +88,21 @@ class TagPrinter(HTMLParser):
         if tag == 'title':
             self.inside_title = False
 
+        if tag == 'h1':
+            self.h1_headings.append(self.h1_text)
+            self.inside_h1 = False
+
     def handle_data(self, data):
         if self.inside_title:
             self.title_text += data
+
+        if self.inside_h1:
+            self.h1_text += data
 
 def inspect_html(html_text):
 
     parser = TagPrinter()
     parser.feed(html_text)
-    print(parser.h1_count)
 
     # Check if the <html> tag has a lang attribute
     clean_lang = parser.lang_value.strip()    
@@ -126,9 +137,15 @@ def inspect_html(html_text):
         parser.warnings.append('The HTML file contains multiple meta description tags.')
 
     if parser.h1_count == 0:
-        parser.warnings.append('No <h1> heading found in the HTML file.')
-    if parser.h1_count > 1:
+        parser.warnings.append('No <h1> tag found in the HTML file.')
+    elif parser.h1_count > 1:
         parser.warnings.append(f'Your page has {parser.h1_count} <h1> headings.')
+
+    for heading_text in parser.h1_headings:
+        clean_heading = heading_text.strip()
+        if clean_heading == '':
+            parser.warnings.append('The <h1> heading is blank')
+        print(clean_heading)        
 
     # Display counts
     image_count_line = f'Images scanned: {parser.image_count}'
