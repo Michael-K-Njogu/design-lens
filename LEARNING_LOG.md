@@ -811,3 +811,28 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Tell reviewers when the scan finds no `<h1>` tag.
 - Approach — After parsing, append `No <h1> heading found in the HTML file.` when `parser.h1_count == 0`, before counting warnings.
 - Verified output — With one `<h1>` and two `<h2>` tags, the report showed one warning and omitted the missing-heading message. Changing the `<h1>` to `<h2>` added the missing-heading message and raised the total to two.
+
+## Exercise 001.123 · Collect H1 text
+
+- Goal — Capture heading text for a future blank-heading check.
+- Approach — Initialise `inside_h1` to `False` and `h1_text` to `''`. Set the flag on `<h1>`, clear it on `</h1>`, and append `data` while the flag is true.
+- Debugging — The opening heading had set `inside_title` to `True`. Setting `inside_h1` there enabled heading text collection.
+- Verified output — The debug print displayed `'About Our Company'` and excluded the following paragraph text, `Welcome`.
+
+## Exercise 001.124 · Warn when the only H1 is blank
+
+- Goal — Tell reviewers when a page's only `<h1>` contains no text after trimming.
+- Approach — Store `parser.h1_text.strip()` in `clean_h1`. After the missing-heading branch, check that the page has exactly one `<h1>` and that `clean_h1 == ''` before appending the blank-heading warning.
+- Verified output — A spaces-only `<h1>` triggered the warning. Replacing the spaces with `About us` cleared it and reduced the warning count by one.
+
+## Exercise 001.125 · Store each H1 separately
+
+- Goal — Keep each heading's text available for an individual blank-heading check.
+- Approach — Initialise `self.h1_headings` as an empty list, reset `self.h1_text` at each opening `<h1>`, and append it when the closing tag appears.
+- Verified output — The two-heading sample first printed `['About Us  ', 'Welcome']`. Replacing the first heading's text with three spaces printed `['   ', 'Welcome']`.
+
+## Exercise 001.126 · Check each H1 for blank text
+
+- Goal — Detect blank headings individually, including on pages with multiple `<h1>` tags.
+- Approach — Loop over `parser.h1_headings`, trim each heading, and append a warning when its trimmed text is empty. The loop replaces the single-heading blank check.
+- Verified output — A spaces-only heading followed by `Welcome` produced one blank-heading warning. Replacing `Welcome` with spaces produced two blank-heading warnings.
