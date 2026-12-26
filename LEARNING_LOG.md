@@ -710,3 +710,10 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Show the collected description so reviewers can assess how well it describes the page.
 - Approach — Add a `Meta description:` line when `clean_description` contains text. Prepend it before the title block prepends `Page title:` so the title appears first.
 - Verified output — The saved report displayed `Meta description: Meet the DesignLens team.` below `Page title: About Us`. A direct scan with whitespace-only content omitted the description line and returned the blank-description warning.
+
+## Exercise 001.107 · Test duplicate meta description tags
+
+- Goal — See which description appears in the report when the HTML contains two description tags.
+- Approach — Scan a file with `Meet the team.` as the first description and `Get in touch.` as the second. Trace how `=` updates `self.description_text` for each matching tag.
+- Verified output — The saved report displayed `Meta description: Get in touch.` and `Warnings found: 0`.
+- Case-study artefact (pending) — Capture the two tags alongside the report as a baseline for duplicate-description handling.
