@@ -20,18 +20,23 @@ class TagPrinter(HTMLParser):
 
     def handle_starttag(self,tag,attrs):
 
-        if tag == 'meta' and ('name', 'description') in attrs:
+        is_description = False
 
-            self.description_count += 1
+        if tag == 'meta':
+            is_description = False
 
-            if self.description_count == 1:
+            for attribute_name, attribute_value in attrs:
+                if attribute_name == 'name' and attribute_value is not None:
+                    if attribute_value.lower() == 'description':
+                        is_description = True
 
-                for attribute in attrs:
-                    attribute_name, attribute_value = attribute
+            if is_description:
+                self.description_count += 1
 
-                    if attribute_name == 'content' and attribute_value is not None:
-                        self.description_text = attribute_value
-
+                if self.description_count == 1:
+                    for attribute_name, attribute_value in attrs:
+                        if attribute_name == 'content' and attribute_value is not None:
+                            self.description_text = attribute_value
 
         if tag == 'title':
             self.title_count += 1
@@ -48,7 +53,7 @@ class TagPrinter(HTMLParser):
             for attribute in attrs:
                 attribute_name, attribute_value = attribute
                 attribute_names.append(attribute_name)
-                if attribute_name == 'src' and attribute_value != '' and attribute_value is not None:
+                if attribute_name == 'src' and attribute_value is not None and attribute_value.strip() != '':
                     image_source = attribute_value
 
             if 'alt' not in attribute_names:
