@@ -762,3 +762,40 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — For each meta tag, check its attributes and set `is_description` when the lowercase `name` value matches `description`. After that loop, count a matching tag once and read the first description's content.
 - Debugging — Checking the flag before scanning the attributes skipped the block because the flag still held `False`. Moving the flag check after the loop made the count and content capture reachable.
 - Verified output — The saved report showed `Meta description: Meet the team` and only the three image warnings. A direct parser check counted zero descriptions for a charset-only tag and one for a charset tag followed by a mixed-case description tag.
+
+## Exercise 001.115 · Detect the page language attribute
+
+- Goal — Track whether an opening `<html>` tag has a `lang` attribute.
+- Approach — Initialise `self.lang_found` to `False`. For an `html` tag, loop over the attribute pairs and assign `True` when the attribute name is `lang`.
+- Debugging — `self.lang_found == True` compared values without updating the flag. Changing `==` to `=` stored the new value.
+- Verified output — `<html lang="en">` printed `True`. Plain `<html>` printed `False`.
+
+## Exercise 001.116 · Warn when the page language attribute is missing
+
+- Goal — Tell reviewers when the scan finds no `lang` attribute on an opening `<html>` tag.
+- Approach — After parsing, append a warning when `parser.lang_found == False`. Do this before counting the warnings.
+- Verified output — Plain `<html>` produced `No lang attribute found on the HTML tag.` Adding `lang="en"` cleared the warning and reduced the total by one.
+
+## Exercise 001.117 · Capture the page language value
+
+- Goal — Store the `lang` value so the scanner can check whether it is blank.
+- Approach — Initialise `self.lang_value` to `''`. Mark `lang` as present when its attribute name matches, and store its value only when it is not `None`.
+- Verified output — `<html lang="en-Gb">` printed `'en-Gb'`. Bare `<html lang>` printed `True` for presence and `''` for the stored value.
+
+## Exercise 001.118 · Warn when the page language value is blank
+
+- Goal — Give reviewers distinct warnings for an absent `lang` attribute and a blank value.
+- Approach — Trim `parser.lang_value` with `.strip()` and check for an empty string in `elif`, after checking whether the attribute is missing.
+- Verified output — A direct scan of `<html lang="   ">` reported `The lang attribute value is empty`. A direct scan of plain `<html>` reported `The HTML tag is missing a lang attribute`.
+
+## Exercise 001.119 · Show the declared page language
+
+- Goal — Show reviewers the language value declared in the HTML.
+- Approach — When `clean_lang` contains text, prepend a `Page language:` line above the scan counts, before adding the title and description lines.
+- Verified output — The report showed `Page language: en-Gb`. A spaces-only value omitted the language line and kept the blank-language warning.
+
+## Exercise 001.120 · Distinguish a missing HTML tag from a missing language attribute
+
+- Goal — Give reviewers a warning that matches whether the opening `<html>` tag is absent or has no `lang` attribute.
+- Approach — Set `self.html_tag_found` before looping over attributes so plain `<html>` counts as present. Check for a missing tag first, then use `elif` for the missing and blank language cases.
+- Verified output — With no opening tag, the report showed `No opening <html> tag found`. Adding plain `<html>` changed that warning to `The HTML tag is missing a lang attribute`. Both runs also reported the missing title and meta description.
