@@ -96,3 +96,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Use the description count for the missing-tag check and verify distinct warnings for blank content and a missing tag.
 - [x] Handle a valueless `content` attribute and verify that it produces the blank-description warning.
 - [x] Use `unknown source` for a valueless `src` and verify that empty and populated values still display as expected.
+- [x] Use `unknown source` for whitespace-only image sources and verify that named sources still appear.
+- [x] Recognize meta description names regardless of capitalization and verify that a charset-only tag is skipped.
