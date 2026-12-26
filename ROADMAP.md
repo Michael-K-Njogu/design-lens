@@ -91,4 +91,6 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Report a whitespace-only meta description and verify that a missing tag still gets its own warning.
 - [x] Show the trimmed meta description below the page title when it contains text.
 - [x] Verify how the report handles two meta description tags.
-- [ ] Warn when the HTML contains multiple meta description tags.
+- [x] Warn when the HTML contains multiple meta description tags and verify that one tag clears the warning.
+- [x] Display the first meta description and retain the duplicate-description warning.
+- [x] Use the description count for the missing-tag check and verify distinct warnings for blank content and a missing tag.
