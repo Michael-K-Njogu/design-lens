@@ -81,4 +81,9 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Show the trimmed page title in the report when it contains text.
 - [x] Verify how the report handles two title tags.
 - [x] Count title tags and verify that two trigger a duplicate-title warning and one does not.
-- [ ] Keep text from separate title tags from merging in the report.
+- [x] Display the first title's text and retain the duplicate-title warning.
+- [x] Use the title count for the missing-title check and verify that blank and missing titles still get distinct warnings.
+- [x] Verify that a blank first title and a nonblank second title produce both title warnings.
+- [x] Identify a meta description among other `<meta>` tags and verify one match in the sample.
+- [x] Track whether the parser found a meta description and verify the flag with the tag present and absent.
+- [x] Report when the HTML file has no meta description tag and verify that adding one clears the warning.
