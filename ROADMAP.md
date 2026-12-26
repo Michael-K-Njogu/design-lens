@@ -87,3 +87,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Identify a meta description among other `<meta>` tags and verify one match in the sample.
 - [x] Track whether the parser found a meta description and verify the flag with the tag present and absent.
 - [x] Report when the HTML file has no meta description tag and verify that adding one clears the warning.
+- [x] Capture meta description content and verify that whitespace is preserved.
+- [x] Report a whitespace-only meta description and verify that a missing tag still gets its own warning.
