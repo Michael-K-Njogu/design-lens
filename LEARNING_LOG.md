@@ -735,3 +735,17 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Use the description count for both missing-tag and duplicate-tag checks.
 - Approach — Replace the missing-description condition with `parser.description_count == 0`. Keep the blank-description `elif` and remove the unused `description_found` assignments after testing.
 - Verified output — An empty `content` value produced one blank-description warning. Removing the tag produced one missing-description warning, which still appeared after the old flag was removed.
+
+## Exercise 001.111 · Handle a valueless meta description attribute
+
+- Goal — Report a blank description when a tag includes `content` without a value.
+- Debugging — The parser supplied `None` for bare `content`. The previous comparison accepted `None`, and calling `.strip()` on it raised `AttributeError`.
+- Approach — Check `attribute_value is not None` before storing the content. For a valueless attribute, the initial empty string remains available for `.strip()`.
+- Verified output — Scanning `<meta name="description" content>` displayed `The HTML meta description is blank` under `Automated checks:`.
+- Case-study artefact (pending) — Pair the `AttributeError` with the successful warning from the same input.
+
+## Exercise 001.112 · Handle a valueless image source
+
+- Goal — Keep image warnings readable when `src` appears without a value.
+- Approach — Assign `image_source` only when the attribute name is `'src'` and its value differs from both `''` and `None`. Otherwise, keep the initial `unknown source` label.
+- Verified output — `<img src>`, `<img src="">`, and `<img src="banner.jpg">` produced source labels `unknown source`, `unknown source`, and `banner.jpg`, in that order.
