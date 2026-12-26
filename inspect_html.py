@@ -97,6 +97,10 @@ def inspect_html(html_text):
 
     summary = f'{image_count_line}\n{count_line}\n\n{summary}'
 
+    if clean_description != '':
+        description_line = f'Meta description: {clean_description}'
+        summary = f'{description_line}\n{summary}'    
+
     if clean_title != '':
         title_line = f'Page title: {clean_title}'    
         summary = f'{title_line}\n{summary}'
