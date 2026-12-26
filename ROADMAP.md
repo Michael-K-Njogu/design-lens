@@ -104,3 +104,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Report a blank page language value separately from a missing `lang` attribute and verify both messages.
 - [x] Show the trimmed page language in the report when present and keep the warning for blank values.
 - [x] Distinguish a missing opening `<html>` tag from a present tag with a missing `lang` attribute.
+- [x] Count opening `<h1>` tags and verify that `<h2>` tags leave the count unchanged.
+- [x] Report when the HTML contains no `<h1>` tag and verify the warning by changing the only `<h1>` to `<h2>`.
