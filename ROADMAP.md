@@ -98,3 +98,9 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Use `unknown source` for a valueless `src` and verify that empty and populated values still display as expected.
 - [x] Use `unknown source` for whitespace-only image sources and verify that named sources still appear.
 - [x] Recognize meta description names regardless of capitalization and verify that a charset-only tag is skipped.
+- [x] Detect the `lang` attribute on `<html>` and verify the flag with the attribute present and absent.
+- [x] Report when the opening `<html>` tag has no `lang` attribute and verify that adding `lang="en"` clears the warning.
+- [x] Capture the page language value and verify that a bare `lang` attribute counts as present with an empty stored value.
+- [x] Report a blank page language value separately from a missing `lang` attribute and verify both messages.
+- [x] Show the trimmed page language in the report when present and keep the warning for blank values.
+- [x] Distinguish a missing opening `<html>` tag from a present tag with a missing `lang` attribute.
