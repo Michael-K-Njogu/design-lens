@@ -15,7 +15,6 @@ class TagPrinter(HTMLParser):
         self.inside_title = False
         self.title_text = ''
         self.title_count = 0
-        self.description_found = False
         self.description_text = ''
         self.description_count = 0
 
@@ -24,13 +23,14 @@ class TagPrinter(HTMLParser):
         if tag == 'meta' and ('name', 'description') in attrs:
 
             self.description_count += 1
-            self.description_found = True
 
-            for attribute in attrs:
-                attribute_name, attribute_value = attribute
+            if self.description_count == 1:
 
-                if attribute_name == 'content' and attribute_value != '':
-                    self.description_text = attribute_value
+                for attribute in attrs:
+                    attribute_name, attribute_value = attribute
+
+                    if attribute_name == 'content' and attribute_value != '':
+                        self.description_text = attribute_value
 
 
         if tag == 'title':
@@ -83,7 +83,7 @@ def inspect_html(html_text):
 
     # Check if the meta description is present and has content
     clean_description = parser.description_text.strip()
-    if parser.description_found == False:
+    if parser.description_count == 0:
         parser.warnings.append('The HTML file is missing a meta description tag')
     elif clean_description == '':
         parser.warnings.append('The HTML meta description is blank')
