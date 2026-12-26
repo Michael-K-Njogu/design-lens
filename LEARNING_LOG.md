@@ -704,3 +704,9 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Trim `parser.description_text` with `.strip()`. Keep the missing-tag check first and use `elif clean_description == '':` to detect blank content before counting warnings.
 - Verified output — A spaces-only description produced `Warnings found: 1` and `The HTML meta description is blank`. Removing the tag also produced one warning, `The HTML file is missing a meta description tag`.
 - Case-study artefact (pending) — Pair the two HTML inputs with their report messages to show how the reviewer can tell whether to add a tag or fill in its content.
+
+## Exercise 001.106 · Show the meta description in the report
+
+- Goal — Show the collected description so reviewers can assess how well it describes the page.
+- Approach — Add a `Meta description:` line when `clean_description` contains text. Prepend it before the title block prepends `Page title:` so the title appears first.
+- Verified output — The saved report displayed `Meta description: Meet the DesignLens team.` below `Page title: About Us`. A direct scan with whitespace-only content omitted the description line and returned the blank-description warning.
