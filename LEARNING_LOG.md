@@ -799,3 +799,15 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Give reviewers a warning that matches whether the opening `<html>` tag is absent or has no `lang` attribute.
 - Approach — Set `self.html_tag_found` before looping over attributes so plain `<html>` counts as present. Check for a missing tag first, then use `elif` for the missing and blank language cases.
 - Verified output — With no opening tag, the report showed `No opening <html> tag found`. Adding plain `<html>` changed that warning to `The HTML tag is missing a lang attribute`. Both runs also reported the missing title and meta description.
+
+## Exercise 001.121 · Count top-level headings
+
+- Goal — Count opening `<h1>` tags as a foundation for a missing-heading warning.
+- Approach — Initialise `self.h1_count` to `0` and increment it only when `handle_starttag()` receives `'h1'`.
+- Verified output — One `<h1>` and two `<h2>` tags printed `1`. Three `<h2>` tags printed `0`.
+
+## Exercise 001.122 · Warn when there is no H1 heading
+
+- Goal — Tell reviewers when the scan finds no `<h1>` tag.
+- Approach — After parsing, append `No <h1> heading found in the HTML file.` when `parser.h1_count == 0`, before counting warnings.
+- Verified output — With one `<h1>` and two `<h2>` tags, the report showed one warning and omitted the missing-heading message. Changing the `<h1>` to `<h2>` added the missing-heading message and raised the total to two.
