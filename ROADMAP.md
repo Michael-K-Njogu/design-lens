@@ -89,3 +89,4 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Report when the HTML file has no meta description tag and verify that adding one clears the warning.
 - [x] Capture meta description content and verify that whitespace is preserved.
 - [x] Report a whitespace-only meta description and verify that a missing tag still gets its own warning.
+- [x] Show the trimmed meta description below the page title when it contains text.
