@@ -90,3 +90,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Capture meta description content and verify that whitespace is preserved.
 - [x] Report a whitespace-only meta description and verify that a missing tag still gets its own warning.
 - [x] Show the trimmed meta description below the page title when it contains text.
+- [x] Verify how the report handles two meta description tags.
+- [ ] Warn when the HTML contains multiple meta description tags.
