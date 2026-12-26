@@ -16,11 +16,18 @@ class TagPrinter(HTMLParser):
         self.title_text = ''
         self.title_count = 0
         self.description_found = False
+        self.description_text = ''
 
     def handle_starttag(self,tag,attrs):
 
         if tag == 'meta' and ('name', 'description') in attrs:
             self.description_found = True
+
+            for attribute in attrs:
+                attribute_name, attribute_value = attribute
+
+                if attribute_name == 'content' and attribute_value != '':
+                    self.description_text = attribute_value
 
 
         if tag == 'title':
@@ -36,9 +43,9 @@ class TagPrinter(HTMLParser):
             image_source = 'unknown source'
 
             for attribute in attrs:
-                atttribute_name, attribute_value = attribute
-                attribute_names.append(atttribute_name)
-                if atttribute_name == 'src' and attribute_value != '':
+                attribute_name, attribute_value = attribute
+                attribute_names.append(attribute_name)
+                if attribute_name == 'src' and attribute_value != '':
                     image_source = attribute_value
 
             if 'alt' not in attribute_names:
@@ -58,6 +65,7 @@ def inspect_html(html_text):
 
     parser = TagPrinter()
     parser.feed(html_text)
+    print(repr(parser.description_text))
     
     clean_title = parser.title_text.strip()
     if parser.title_count == 0:
@@ -68,9 +76,13 @@ def inspect_html(html_text):
     if parser.title_count > 1:
         parser.warnings.append('The HTML file contains multiple title tags')
 
+    clean_description = parser.description_text.strip()
+
     # Check if the meta description is present
     if parser.description_found == False:
         parser.warnings.append('The HTML file is missing a meta description tag')
+    elif clean_description == '':
+        parser.warnings.append('The HTML meta description is blank')
 
     # Display the number of warnings
     warning_count = len(parser.warnings)
