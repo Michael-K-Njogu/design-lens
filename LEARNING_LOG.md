@@ -717,3 +717,21 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Approach — Scan a file with `Meet the team.` as the first description and `Get in touch.` as the second. Trace how `=` updates `self.description_text` for each matching tag.
 - Verified output — The saved report displayed `Meta description: Get in touch.` and `Warnings found: 0`.
 - Case-study artefact (pending) — Capture the two tags alongside the report as a baseline for duplicate-description handling.
+
+## Exercise 001.108 · Count and report duplicate meta descriptions
+
+- Goal — Warn when the scanned HTML contains more than one meta description tag.
+- Approach — Initialise `self.description_count` to `0`, increment it for each matching tag, and append a warning after parsing if the count exceeds `1`.
+- Verified output — Two description tags produced `Warnings found: 1` and `The HTML file contains multiple meta description tags`. With one tag, the report showed `Meta description: Meet the team.` and `Warnings found: 0`.
+
+## Exercise 001.109 · Keep the first meta description
+
+- Goal — Display the first description while continuing to report duplicate tags.
+- Approach — Increment `self.description_count` for every matching tag. Read the tag's `content` only when the count is `1`.
+- Verified output — The two-description run displayed `Meta description: Meet the DesignLens team.` and one warning, `The HTML file contains multiple meta description tags`.
+
+## Exercise 001.110 · Use the description count to detect a missing tag
+
+- Goal — Use the description count for both missing-tag and duplicate-tag checks.
+- Approach — Replace the missing-description condition with `parser.description_count == 0`. Keep the blank-description `elif` and remove the unused `description_found` assignments after testing.
+- Verified output — An empty `content` value produced one blank-description warning. Removing the tag produced one missing-description warning, which still appeared after the old flag was removed.
