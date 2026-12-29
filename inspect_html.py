@@ -64,6 +64,7 @@ class TagPrinter(HTMLParser):
 
         if tag == 'h1':
             self.h1_text = ''
+            self.h1_position = self.getpos()
             self.inside_h1 = True
             self.h1_count += 1
 
@@ -88,8 +89,8 @@ class TagPrinter(HTMLParser):
         if tag == 'title':
             self.inside_title = False
 
-        if tag == 'h1':
-            self.h1_headings.append(self.h1_text)
+        if tag == 'h1' and self.inside_h1:
+            self.h1_headings.append((self.h1_text, self.h1_position))
             self.inside_h1 = False
 
     def handle_data(self, data):
@@ -141,10 +142,12 @@ def inspect_html(html_text):
     elif parser.h1_count > 1:
         parser.warnings.append(f'Your page has {parser.h1_count} <h1> headings.')
 
-    for heading_text in parser.h1_headings:
+    for heading_text, position in parser.h1_headings:
         clean_heading = heading_text.strip()
         if clean_heading == '':
-            parser.warnings.append('The <h1> heading is blank')
+            line_number, offset = position
+            column_number = offset + 1
+            parser.warnings.append(f'The <h1> heading is blank (line {line_number}, column {column_number})')
         print(clean_heading)        
 
     # Display counts
