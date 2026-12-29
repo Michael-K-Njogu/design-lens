@@ -110,3 +110,5 @@ This roadmap tracks product tasks and their progress. See the [README](README.md
 - [x] Detect a blank `<h1>` on a page with a single top-level heading and verify that adding heading text clears the warning.
 - [x] Store each completed `<h1>` in its own list entry and verify that spaces are preserved.
 - [x] Check each collected `<h1>` for blank text and verify the warning counts for one and two blank headings.
+- [x] Include the opening tag's line and column in blank `<h1>` warnings and verify two headings on the same line.
+- [x] Handle stray `</h1>` tags and verify that a subsequent blank heading is reported once at its opening position.
