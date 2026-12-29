@@ -836,3 +836,15 @@ Python reads the saved file on disk, so remember to save your file before re-run
 - Goal — Detect blank headings individually, including on pages with multiple `<h1>` tags.
 - Approach — Loop over `parser.h1_headings`, trim each heading, and append a warning when its trimmed text is empty. The loop replaces the single-heading blank check.
 - Verified output — A spaces-only heading followed by `Welcome` produced one blank-heading warning. Replacing `Welcome` with spaces produced two blank-heading warnings.
+
+## Exercise 001.127 · Locate blank H1 headings
+
+- Goal — Help reviewers locate each blank heading, including when two share a line.
+- Approach — Save `self.getpos()` when `<h1>` opens. When it closes, store the text and opening position together. Unpack the position and add one to its offset for the warning's column.
+- Verified output — Two blank headings on line 13 produced warnings at columns 1 and 13.
+
+## Exercise 001.128 · Handle an unmatched closing H1 tag
+
+- Goal — Let the scan continue when it encounters `</h1>` without an open heading.
+- Approach — In `handle_endtag()`, save the heading only when `tag == 'h1' and self.inside_h1` is true. This ensures the opening position was set before it is used.
+- Verified output — A stray closing tag alone left the heading count at zero and produced the missing-H1 warning. Adding one blank heading produced one blank-heading warning at line 2, column 1.
